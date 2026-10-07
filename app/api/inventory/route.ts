@@ -1,0 +1,22 @@
+import {database,bucket,admin,canManage,sameOrigin,failure} from '@/lib/server';
+import {categories} from '@/lib/inventory';
+export async function GET(req:Request){try{const id=new URL(req.url).searchParams.get('store');if(!id)throw new Error('Select a store.');if(!await admin(req)&&!await canManage(req,id))return Response.json({error:'Store access is required.'},{status:403});
+ const db=database();const [products,imports]=await Promise.all([db.prepare('SELECT * FROM products WHERE store_id=? ORDER BY category,name').bind(id).all(),db.prepare('SELECT id,filename,count,created_at FROM imports WHERE store_id=? ORDER BY created_at DESC LIMIT 10').bind(id).all()]);return Response.json({products:products.results,imports:imports.results});}catch(e){return failure(e);}}
+export async function POST(req:Request){
+ let objectKey:string|undefined;
+ try{sameOrigin(req);const form=await req.formData(),id=String(form.get('store')||'');if(!await canManage(req,id))return Response.json({error:'Upload from the browser where you registered this store.'},{status:403});
+ const file=form.get('file');if(!(file instanceof File)||file.size===0||file.size>5*1024*1024||! /\.(xlsx|xls|csv)$/i.test(file.name))throw new Error('Choose an Excel or CSV file smaller than 5 MB.');
+ const raw=form.get('products');if(typeof raw!=='string'||raw.length>1000000)throw new Error('Inventory is too large.');const products=JSON.parse(raw);
+ if(!Array.isArray(products)||!products.length||products.length>500)throw new Error('Import between 1 and 500 products at a time.');
+ for(const p of products){
+ if(typeof p.name!=='string'||!p.name.trim()||p.name.length>300||!categories.includes(p.category))throw new Error('Check product names and categories.');
+ if(p.quantity!==null&&(!Number.isSafeInteger(p.quantity)||p.quantity<0||p.quantity>100000000))throw new Error('Check stock quantities.');
+ if(p.price!==null&&(!Number.isFinite(p.price)||p.price<0||p.price>100000000))throw new Error('Check prices.');
+ if(typeof p.sku!=='string'||p.sku.length>200||typeof p.offer!=='string'||p.offer.length>1000)throw new Error('Check SKU and offer lengths.');
+ }
+ const db=database(),now=new Date().toISOString(),importId=crypto.randomUUID();objectKey='inventory/'+id+'/'+importId;
+ await bucket().put(objectKey,await file.arrayBuffer(),{httpMetadata:{contentType:file.type||'application/octet-stream'}});
+ await db.batch([db.prepare('DELETE FROM products WHERE store_id=?').bind(id),...products.map(p=>db.prepare('INSERT INTO products (id,store_id,name,sku,category,quantity,price,offer) VALUES (?,?,?,?,?,?,?,?)').bind(crypto.randomUUID(),id,p.name.trim(),p.sku,p.category,p.quantity,p.price,p.offer)),db.prepare('INSERT INTO imports (id,store_id,filename,object_key,count,created_at) VALUES (?,?,?,?,?,?)').bind(importId,id,file.name,objectKey,products.length,now),db.prepare('UPDATE stores SET updated_at=? WHERE id=?').bind(now,id)]);
+ return Response.json({count:products.length});
+ }catch(e){if(objectKey)await bucket().delete(objectKey).catch(()=>{});return failure(e);}
+}
