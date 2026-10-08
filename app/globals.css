@@ -144,3 +144,14 @@ body {
 @media(max-width:767px){.breadcrumb [data-slot=sidebar-trigger]{display:inline-flex}.topbar{height:66px;padding:0 17px}.breadcrumb>span,.breadcrumb>svg{display:none}.breadcrumb{gap:7px}.breadcrumb strong{font-size:12px}.mode-switch button{padding:6px 8px;font-size:11px}.main-content{padding:26px 17px 15px}.page-heading{align-items:flex-start;flex-direction:column;gap:19px}.page-heading p{font-size:13px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stats-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-card{padding:17px}.stat-card>strong{font-size:30px}.stat-card small{font-size:11px}.right-rail{grid-template-columns:1fr}.small-note{padding-top:0}.directory-toolbar,.panel-heading{padding:18px}.toolbar-caption{display:none}.page-footer>span:last-child{max-width:180px;text-align:right}.panel-heading{flex-wrap:wrap}.store-info{gap:12px;font-size:12px}.store-info .text-btn{margin:0}.import-body{padding:18px}.import-steps{gap:14px}.import-steps>span{font-size:11px;gap:5px}.mapping-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.save-bar{flex-direction:column;align-items:stretch}.save-bar .primary-btn{width:100%}.dropzone strong{font-size:14px}.form-dialog{padding:25px!important}.form-grid{grid-template-columns:1fr}.review-header{flex-wrap:wrap}.view-tabs button{padding:8px 13px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 [data-slot=sidebar-wrapper]{--sidebar-width:240px!important}
+
+/* Keep editable inputs inside their cells so they cannot cover category controls. */
+.review-table [data-slot=table]{table-layout:fixed;min-width:1000px}
+.review-table th:nth-child(1){width:260px}
+.review-table th:nth-child(2){width:200px}
+.review-table th:nth-child(3){width:110px}
+.review-table th:nth-child(4){width:140px}
+.review-table th:nth-child(5){width:240px}
+.review-table th:nth-child(6){width:50px}
+.review-table input{display:block;min-width:0;max-width:100%}
+.review-table [data-slot=select-trigger]{width:100%;min-width:0}
