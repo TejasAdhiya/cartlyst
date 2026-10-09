@@ -47,3 +47,12 @@ Generated with the built-in ImageGen tool. Prompt: a single twisting liquid-chro
 The output was optimized to WebP for the frontend. It is original generated campaign artwork rather than a real retail product.
 
 The purchased custom domain has not been configured because its name and DNS details have not been supplied.
+
+## Vercel frontend deployment
+Import the repository in Vercel with the project root at the repository root. vercel.json selects Next.js, npm run build:vercel, and .next automatically. Node.js is pinned to 22.x.
+
+The Vercel build uses the standard Next.js compiler and generates .next/routes-manifest.json. It includes .tsx page conventions while leaving the Cloudflare-specific .ts API handlers in the separate Vinext build. Imports of ordinary TypeScript modules are still supported.
+
+Vercel serves the frontend at /. /workspace redirects to the existing Cloudflare-hosted workspace. Optionally set RETAIL_WORKSPACE_URL in Vercel to change that destination. Do not configure admin secrets or expect D1/R2-backed inventory APIs to run on Vercel.
+
+The existing Cloudflare/Sites workflow still uses npm run build. Its routes and persistent storage are unchanged.
