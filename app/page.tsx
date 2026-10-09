@@ -1,2 +1,2 @@
-import Dashboard from './dashboard';
-export default function Home(){return <Dashboard />;}
+import Landing from './landing';
+export default function Home(){return <Landing />;}

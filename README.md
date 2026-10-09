@@ -1,36 +1,49 @@
-# Cart List
+# Cartlyst
 
-A first version of the retailer and admin inventory workspace.
+An animated one-page brand frontend and a separate retail inventory workspace.
 
-## Features
-- Retailer store registration without usernames or passwords.
-- A signed, HttpOnly browser cookie grants management access to stores registered in that browser.
-- Server-validated admin login and a network-wide store directory.
-- Excel (.xlsx and .xls) and CSV import, title/header detection, column mapping, optional multi-sheet import, editable product review, and category suggestions.
-- Stock counts, prices, SKUs and offers. Missing quantities remain unknown.
-- Atomic inventory replacement with upload history, durable D1 records and original spreadsheet storage in R2.
-- Mobile layouts, keyboard-accessible controls and error states.
+## Project structure
+- / — Cartlyst frontend: Motion-powered reveals and parallax, animated sound wave, interactive visual conversation studio, founder story, FAQs and a coming-soon announcement.
+- /workspace — Retailer and admin dashboards.
+- /api — Existing server-side registration, inventory and admin endpoints.
 
-Category suggestions use product-name and category-hint rules, not a language-model service. Unknown products are flagged for review. Spreadsheet import is limited to 5 MB and 500 products per saved inventory. A new import replaces the complete inventory of the selected store.
+The frontend is presentation-only. The conversation studio uses illustrative data and does not place real calls. Tejas Adhiya is credited as the founder. No signup, payment, or lead collection is connected.
 
-## Running locally
-Requires Node.js 22.13 or newer. Install locked dependencies with npm ci. Copy .env.example to .env and set ADMIN_PASSWORD and a long random ADMIN_SESSION_SECRET.
+The frontend lives in app/landing.tsx and app/landing.css. The existing dashboard remains in app/dashboard.tsx and is rendered by app/workspace/page.tsx. The two experiences share the application while keeping their interface and styling separate.
 
-Generate schema changes with npm run db:generate. Build with npm run build, then apply each pending local migration:
+## Development
+Requires Node.js 22.13 or later.
+
+Install: npm ci
+Configure: copy .env.example to .env and set ADMIN_PASSWORD plus a long random ADMIN_SESSION_SECRET.
+Start: npm run dev
+Build: npm run build
+
+The Next.js-compatible app uses the bundled Vinext adapter to produce a Cloudflare Worker. Sites declares D1 and R2 in .openai/hosting.json. The landing frontend itself does not need store data.
+
+Generate new schema changes: npm run db:generate
+For local inventory previews, build then apply pending migrations:
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_chilly_vulcan.sql
 
-Start with npm run dev. Open the URL printed by the server.
-
-## Checks
+## Verification
 - node node_modules/typescript/bin/tsc --noEmit
 - node --experimental-strip-types tests/inventory.test.ts
-- node tests/api.test.mjs (development server and local migrations required; creates local QA store data)
+- node tests/api.test.mjs
 
-The first two checks are read-only. API checks register a test store and exercise uploads in the local database. Local records are not production seed data.
+The API check requires a running local server and migrations, and creates local QA data. Browser QA also covered desktop/mobile frontend rendering, navigation, the visual conversation preview, pause/resume, scenario changes, FAQ controls and the separate workspace.
 
-## Access
-Admin runtime credentials are managed through Sites secrets and never embedded in browser source. Production begins with no stores. Retailers use a browser capability cookie rather than accounts; clearing cookies or switching devices loses store management access. Store IDs alone do not authorize reads or writes. The current hosted version is private to the owner. Sharing with retailers and account recovery can be added when requested.
+## Inventory workflow
+Retailers register stores without passwords. A signed, HttpOnly browser capability cookie grants access to stores created in that browser. Clearing cookies or switching devices loses management access. Store IDs alone do not authorize reads or writes.
 
-An optional browser WebMCP inventory-filter tool is feature-detected. A supported WebMCP browser context was unavailable for execution validation in this session.
+The import supports Excel (.xlsx, .xls) and CSV, messy title/header rows, editable column mapping, optional multi-sheet imports, category suggestions and review. Missing quantities remain unknown. An import replaces the selected store's complete inventory. Limits: 5 MB and 500 products per inventory.
 
-Calling, voice AI and sentiment analysis are reserved for a future version.
+Store, product and import records are durable in D1. Original spreadsheets are retained in R2. Admin credentials belong in runtime secrets and are never embedded in frontend code or committed.
+
+Category suggestions currently use product-name/category-hint rules, not a language-model service. Voice calling and sentiment analysis are future work.
+
+## Brand artwork
+Asset: public/images/cartlyst-sonic.webp
+Generated with the built-in ImageGen tool. Prompt: a single twisting liquid-chrome sound ribbon forming an almost toroidal sonic sculpture, silver and graphite with acid-lime reflections, hovering above an almost-black green studio floor, dramatic softbox highlights, central 3:2 composition, no text, logos, interface or additional objects.
+The output was optimized to WebP for the frontend. It is original generated campaign artwork rather than a real retail product.
+
+The purchased custom domain has not been configured because its name and DNS details have not been supplied.
