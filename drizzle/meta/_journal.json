@@ -22,6 +22,13 @@
       "when": 1792001700094,
       "tag": "0002_foamy_thena",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1792003601801,
+      "tag": "0003_skinny_virginia_dare",
+      "breakpoints": true
     }
   ]
 }

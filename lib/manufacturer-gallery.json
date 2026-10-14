@@ -1,0 +1,731 @@
+[
+  {
+    "model": "iPhone 16",
+    "brand": "Apple",
+    "sourceUrl": "https://www.apple.com/in/shop/buy-iphone/iphone-16",
+    "aliases": [],
+    "variants": [
+      {
+        "color": "black",
+        "images": [
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-black-select-202409?wid=940&hei=1112&fmt=png-alpha&.v=Y1l1MmFiWkNUWmJ0WXkrVTNiMnhxZlFHMjdmeEI3ZzNwbjk3M1hjdHArTkVmYXROc2VyRmc4OUROSkdENVpoOTAzOVFHb3N0MkVmS01ZcFh0d1Y4R3NOVllIRERCYjlmaTdvMDdrWGVkSm8",
+            "label": "Front & back",
+            "description": "iPhone 16, back exterior, Black finish, camera system, front exterior, all-screen design, Dynamic Island, thin black display border.",
+            "asset": "/product-gallery/27b57c4cb38a25a183e2b59fe28612581efeed6cd4f2718a3419684fd67dfd00.png",
+            "width": 940,
+            "height": 1112,
+            "digest": "27b57c4cb38a25a183e2b59fe28612581efeed6cd4f2718a3419684fd67dfd00"
+          },
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-black-select-202409_AV3?wid=1246&hei=518&fmt=jpeg&qlt=90&.v=Y1l1MmFiWkNUWmJ0WXkrVTNiMnhxWTM1V0R6OFo3WGM4c3lzSTVieDZpNGVvVDJIdGMxS1VjeEdWK2NZZXB4Zm82YmM0T1p0TjFrWHFrUWlXVDZiS1ZOTEY4bkxRWkFLaXg5YlorNEUwMWV1eXMzaTNuNzZWUWRtU1pQczQwZFo",
+            "label": "Design detail",
+            "description": "Manufacturer side and back view",
+            "asset": "/product-gallery/fa3a0657f910fd56e65c4f0a2c20aa7b88a38f0d441da64dc52afb47a4d3174c.jpg",
+            "width": 1246,
+            "height": 518,
+            "digest": "fa3a0657f910fd56e65c4f0a2c20aa7b88a38f0d441da64dc52afb47a4d3174c"
+          },
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-black-select-202409_AV2?wid=750&hei=506&fmt=jpeg&qlt=90&.v=Y1l1MmFiWkNUWmJ0WXkrVTNiMnhxWTM1V0R6OFo3WGM4c3lzSTVieDZpNEcrWCswM1N5SnZBdDYrTlArY3NCYUJ3b1EyanZvd0crOUVVd3ZSZWl3MlZBTnB4bmE5ZElvWXRicmdzWWNHOFVjOTJmQXRpKzduNkhpcGpXOURSNkg",
+            "label": "Camera detail",
+            "description": "iPhone 16, Black finish, back exterior, top rounded corners, advanced dual-camera system, flash, microphone",
+            "asset": "/product-gallery/8265e0c1f1116a33de0ceaf7ca71d9e2a2936a009f6e24c048999642a44a498f.jpg",
+            "width": 750,
+            "height": 506,
+            "digest": "8265e0c1f1116a33de0ceaf7ca71d9e2a2936a009f6e24c048999642a44a498f"
+          }
+        ]
+      },
+      {
+        "color": "ultramarine",
+        "images": [
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-ultramarine-select-202409?wid=940&hei=1112&fmt=png-alpha&.v=aWI5aGdudlZCalMrV3A2QU5NeUlaUS9CQ2hhaHB3cVp0QldQUmg0R3F6NURreFIvckpMM0RHVW1acklsZHpObDJpdkFkeXRGenVzczlmSUZMYlgrMHBJQzFqek53VEVRN3NLQnhtYWpXTnYrNUdoc3VSMTlEQkd4dTVQR01rblc",
+            "label": "Front & back",
+            "description": "iPhone 16, back exterior, Ultramarine finish, camera system, front exterior, all-screen design, Dynamic Island, thin black display border.",
+            "asset": "/product-gallery/a670cc349674102661cada699354915a082233c649f298a00effb9519e66de93.png",
+            "width": 940,
+            "height": 1112,
+            "digest": "a670cc349674102661cada699354915a082233c649f298a00effb9519e66de93"
+          },
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-ultramarine-select-202409_AV3?wid=1246&hei=518&fmt=jpeg&qlt=90&.v=aWI5aGdudlZCalMrV3A2QU5NeUlaUS9CQ2hhaHB3cVp0QldQUmg0R3F6NDRZM2hiRjNTRld2M201ZXQrQVpvNk1HdERxc1JTR0JKeGRITUM3NTliOWRSR0liZklwWjJ2eGlOd1dxRHFuOXA3ck1BalRTbjZTOTd3ZlhKc2VObzQ",
+            "label": "Design detail",
+            "description": "Manufacturer side and back view",
+            "asset": "/product-gallery/9fe0bc433489dfcce5335f07f373122343b6d823bab9f752d04fc5ee0f3f7d10.jpg",
+            "width": 1246,
+            "height": 518,
+            "digest": "9fe0bc433489dfcce5335f07f373122343b6d823bab9f752d04fc5ee0f3f7d10"
+          },
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-ultramarine-select-202409_AV2?wid=750&hei=506&fmt=jpeg&qlt=90&.v=aWI5aGdudlZCalMrV3A2QU5NeUlaUS9CQ2hhaHB3cVp0QldQUmg0R3F6NllxU28wRmJ4M1hpa3FkUmRTa2QzR3JjdDZMRlVXdmhWTll0OTAwWGNkeVFXTjFyWXN6MmFjVTVuYkt2UFozY1c1dlhmNHBVNHcrZU96OHBHOXk0MC8",
+            "label": "Camera detail",
+            "description": "iPhone 16, Ultramarine finish, back exterior, top rounded corners, advanced dual-camera system, flash, microphone",
+            "asset": "/product-gallery/050a81f739c491a637b7db57a12f5605878d810a996f1df1e38843595078b2dc.jpg",
+            "width": 750,
+            "height": 506,
+            "digest": "050a81f739c491a637b7db57a12f5605878d810a996f1df1e38843595078b2dc"
+          }
+        ]
+      },
+      {
+        "color": "teal",
+        "images": [
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-teal-select-202409?wid=940&hei=1112&fmt=png-alpha&.v=ZWQwWE02eFY3dENRdXRQQkhqUUNjZ1V5N29UUE5sYkU5bzFjbnV4MlZFK3h5cTNsSm9CeDJ4ZzdnY0xHQkpkNm53M0FRZHBXNTh1U1lFVEtSR2YzTmlKalFROW1uRVl3NkN0RVV1bzVNSHc",
+            "label": "Front & back",
+            "description": "iPhone 16, back exterior, Teal finish, camera system, front exterior, all-screen design, Dynamic Island, thin black display border.",
+            "asset": "/product-gallery/c804f90763b49bb2e019825ca8283d7bd494b0030ed5a63c1a0160a98c6150f0.png",
+            "width": 940,
+            "height": 1112,
+            "digest": "c804f90763b49bb2e019825ca8283d7bd494b0030ed5a63c1a0160a98c6150f0"
+          },
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-teal-select-202409_AV3?wid=1246&hei=518&fmt=jpeg&qlt=90&.v=ZWQwWE02eFY3dENRdXRQQkhqUUNjanorcTNYMDVXRDRPM3FYZXpUVkY3M1BiNGFWb0pxVnpqT1Fjd2JNR3AySGhabWVOZUJidkVVTmVBWnZsRzdJVkpNdlZGYS9pUUpmMm02QzgvSStNT016cmdmdG5TYWJ5Ujlld2hKcGZuaGc",
+            "label": "Design detail",
+            "description": "Manufacturer side and back view",
+            "asset": "/product-gallery/6583f70e9559e2eda6f13191571a0f32720c8b928f8d6329e45cf296fad6a74f.jpg",
+            "width": 1246,
+            "height": 518,
+            "digest": "6583f70e9559e2eda6f13191571a0f32720c8b928f8d6329e45cf296fad6a74f"
+          },
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-teal-select-202409_AV2?wid=750&hei=506&fmt=jpeg&qlt=90&.v=ZWQwWE02eFY3dENRdXRQQkhqUUNjcEgwZTRaemxBbktKckRwNzVUYjAxZGRSUmkrR2JFODhaM2JuczlVS3lGdGJGcXNRQnFCV0w3WVRjTExvdm1ic2Ridk5LM2czd3JHZVpQMXpnVkt6cWxBU25Ob2N5dVQyQmxkN0IyWWVHdW0",
+            "label": "Camera detail",
+            "description": "iPhone 16, Teal, back exterior, top rounded corners, advanced dual-camera system, flash, microphone",
+            "asset": "/product-gallery/6e1051905a3d8fc83793f62e4d2e24700a3b5ea80105387aa7bce35c82e6c4a0.jpg",
+            "width": 750,
+            "height": 506,
+            "digest": "6e1051905a3d8fc83793f62e4d2e24700a3b5ea80105387aa7bce35c82e6c4a0"
+          }
+        ]
+      },
+      {
+        "color": "pink",
+        "images": [
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-pink-select-202409?wid=940&hei=1112&fmt=png-alpha&.v=UVNpeHhuaEtmVmFjT28wSWtUWE40Z1V5N29UUE5sYkU5bzFjbnV4MlZFK3h5cTNsSm9CeDJ4ZzdnY0xHQkpkNm53M0FRZHBXNTh1U1lFVEtSR2YzTm5BTWNTTDd0aXhNTTNzYjcxKzVuY2M",
+            "label": "Front & back",
+            "description": "iPhone 16, back exterior, Pink finish, camera system, front exterior, all-screen design, Dynamic Island, thin black display border.",
+            "asset": "/product-gallery/33c072f365c7daf777c3d51419c7002838dab4e1983b6fcc36f16f363b460560.png",
+            "width": 940,
+            "height": 1112,
+            "digest": "33c072f365c7daf777c3d51419c7002838dab4e1983b6fcc36f16f363b460560"
+          },
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-pink-select-202409_AV3?wid=1246&hei=518&fmt=jpeg&qlt=90&.v=UVNpeHhuaEtmVmFjT28wSWtUWE40anorcTNYMDVXRDRPM3FYZXpUVkY3M1BiNGFWb0pxVnpqT1Fjd2JNR3AySGhabWVOZUJidkVVTmVBWnZsRzdJVkpMdUFTNkVPN1JRY0dtdDhBSFU2WlZuMU9BZXZDZlFoMkQrRm9RMzZBT24",
+            "label": "Design detail",
+            "description": "Manufacturer side and back view",
+            "asset": "/product-gallery/31d03c87d4d337d9040f048f434ce60dbcec8f51d61ea6562c4f69516aeb6e96.jpg",
+            "width": 1246,
+            "height": 518,
+            "digest": "31d03c87d4d337d9040f048f434ce60dbcec8f51d61ea6562c4f69516aeb6e96"
+          },
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-pink-select-202409_AV2?wid=750&hei=506&fmt=jpeg&qlt=90&.v=UVNpeHhuaEtmVmFjT28wSWtUWE40cEgwZTRaemxBbktKckRwNzVUYjAxZGRSUmkrR2JFODhaM2JuczlVS3lGdGJGcXNRQnFCV0w3WVRjTExvdm1ic1FrR3JSM1A3VmovL1ZlSkthZlQxZWlKTExiOEFsRmxtQ2Nua0tRSC83MkI",
+            "label": "Camera detail",
+            "description": "iPhone 16, Pink finish, back exterior, top rounded corners, advanced dual-camera system, flash, microphone",
+            "asset": "/product-gallery/1e30808b6a13c4e031f1e68abe5bf2f5f05ed4913946a931a88512238146935e.jpg",
+            "width": 750,
+            "height": 506,
+            "digest": "1e30808b6a13c4e031f1e68abe5bf2f5f05ed4913946a931a88512238146935e"
+          }
+        ]
+      },
+      {
+        "color": "white",
+        "images": [
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-white-select-202409?wid=940&hei=1112&fmt=png-alpha&.v=MkE3NkkvUnNnYkI2clJibUlEOUdsL1FHMjdmeEI3ZzNwbjk3M1hjdHArTkVmYXROc2VyRmc4OUROSkdENVpoOTAzOVFHb3N0MkVmS01ZcFh0d1Y4R3MwbnBaMVNXWi9NZWc5bnFQbm5ncFE",
+            "label": "Front & back",
+            "description": "iPhone 16, back exterior, White finish, camera system, front exterior, all-screen design, Dynamic Island, thin black display border.",
+            "asset": "/product-gallery/687f6bf5cb31dac36192e8fc8cbbb7293f2d7a16948fa078f87c336103b69889.png",
+            "width": 940,
+            "height": 1112,
+            "digest": "687f6bf5cb31dac36192e8fc8cbbb7293f2d7a16948fa078f87c336103b69889"
+          },
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-white-select-202409_AV3?wid=1246&hei=518&fmt=jpeg&qlt=90&.v=MkE3NkkvUnNnYkI2clJibUlEOUdsNDM1V0R6OFo3WGM4c3lzSTVieDZpNGVvVDJIdGMxS1VjeEdWK2NZZXB4Zm82YmM0T1p0TjFrWHFrUWlXVDZiS2FqWEU1S2NzTGlReHhFVjRPaFBEZzRWNGZFZnFiUTlTZTQyMkZWaVVUZlc",
+            "label": "Design detail",
+            "description": "Manufacturer side and back view",
+            "asset": "/product-gallery/ac2e1e925f800b1d00dfa8e538e38d32ce504a4c4440091651250ad1480ca2d2.jpg",
+            "width": 1246,
+            "height": 518,
+            "digest": "ac2e1e925f800b1d00dfa8e538e38d32ce504a4c4440091651250ad1480ca2d2"
+          },
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-white-select-202409_AV2?wid=750&hei=506&fmt=jpeg&qlt=90&.v=MkE3NkkvUnNnYkI2clJibUlEOUdsNDM1V0R6OFo3WGM4c3lzSTVieDZpNEcrWCswM1N5SnZBdDYrTlArY3NCYUJ3b1EyanZvd0crOUVVd3ZSZWl3MmNjOWEybjhuUHNzZ2JMS0ljTlpHNVpaWDhEMFFmU2JnYUhUVExpcTQwVFU",
+            "label": "Camera detail",
+            "description": "iPhone 16, White finish, back exterior, top rounded corners, advanced dual-camera system, flash, microphone",
+            "asset": "/product-gallery/45a868d84e0a04d5c9a1f27ca922f46742ecbb988da68f40d160aa3db52710b9.jpg",
+            "width": 750,
+            "height": 506,
+            "digest": "45a868d84e0a04d5c9a1f27ca922f46742ecbb988da68f40d160aa3db52710b9"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "model": "Galaxy S26 Ultra",
+    "brand": "Samsung",
+    "sourceUrl": "https://www.samsung.com/in/smartphones/galaxy-s26-ultra/buy/",
+    "aliases": [],
+    "variants": [
+      {
+        "color": "silver shadow",
+        "images": [
+          {
+            "url": "https://images.samsung.com/is/image/samsung/p6pim/in/s2602/gallery/in-galaxy-s26-ultra-s948-sm-s948bzsqins-550794355?$2052_1641_PNG$",
+            "description": "Galaxy S26 Ultra (Samsung.com only) Front Silver Shadow ",
+            "label": "Front",
+            "asset": "/product-gallery/53bc0f44c3c6c097df72d4ab5a6cf598e642900fdb16b2e9b25a8f0bad702807.png",
+            "width": 2052,
+            "height": 1641,
+            "digest": "53bc0f44c3c6c097df72d4ab5a6cf598e642900fdb16b2e9b25a8f0bad702807"
+          },
+          {
+            "url": "https://images.samsung.com/is/image/samsung/p6pim/in/s2602/gallery/in-galaxy-s26-ultra-s948-sm-s948bzsqins-550794323?$2052_1641_PNG$",
+            "description": "Galaxy S26 Ultra (Samsung.com only) DeviceBackL30 Silver Shadow ",
+            "label": "Back · left angle",
+            "asset": "/product-gallery/6132f26268efc5e8a546246cf209f89dea1570ab7f98ffe36687888586ef0662.png",
+            "width": 2052,
+            "height": 1641,
+            "digest": "6132f26268efc5e8a546246cf209f89dea1570ab7f98ffe36687888586ef0662"
+          },
+          {
+            "url": "https://images.samsung.com/is/image/samsung/p6pim/in/s2602/gallery/in-galaxy-s26-ultra-s948-sm-s948bzsqins-550794324?$2052_1641_PNG$",
+            "description": "Galaxy S26 Ultra (Samsung.com only) DeviceBackR30 Silver Shadow ",
+            "label": "Back · right angle",
+            "asset": "/product-gallery/424ad0a826e9ef9dbad7052e2f30a1f4234bca74a575f53ed5da0d5738b8b6cd.png",
+            "width": 2052,
+            "height": 1641,
+            "digest": "424ad0a826e9ef9dbad7052e2f30a1f4234bca74a575f53ed5da0d5738b8b6cd"
+          }
+        ],
+        "sourceUrl": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-silver-shadow-1tb-sm-s948bzsqins/"
+      },
+      {
+        "color": "black",
+        "mpn": "SM-S948BZKCINS",
+        "images": [
+          {
+            "url": "https://images.samsung.com/in/smartphones/galaxy-s26-ultra/buy/product_color_black_PC.jpg",
+            "label": "Front, back & angle",
+            "description": " Three Galaxy S26 Ultra phones in Black are set to stand up. Two are arranged together to overlap, with one seen straight from the back view with the rear cameras and an S pen leaning against its side, and the other seen straight from the front view with the screen. The last phone is standing apart, seen slightly angled from the back view with the rear cameras.",
+            "asset": "/product-gallery/4f0b4e5d7684adab7da188de91f9d119e93effe27ff41e318942b9f63fbd1f92.jpg",
+            "width": 1600,
+            "height": 864,
+            "digest": "4f0b4e5d7684adab7da188de91f9d119e93effe27ff41e318942b9f63fbd1f92"
+          }
+        ]
+      },
+      {
+        "color": "pink gold",
+        "mpn": "SM-S948BZDCINS",
+        "images": [
+          {
+            "url": "https://images.samsung.com/in/smartphones/galaxy-s26-ultra/buy/product_color_pinkGold_PC.jpg",
+            "label": "Front, back & angle",
+            "description": " Three Galaxy S26 Ultra phones in Pink Gold are set to stand up. Two are arranged together to overlap, with one seen straight from the back view with the rear cameras and an S pen leaning against its side, and the other seen straight from the front view with the screen. The last phone is standing apart, seen slightly angled from the back view with the rear cameras.",
+            "asset": "/product-gallery/f7a34cc4f79d82c37e42d8bb613edeb3fe6859c63a3e61ea24c8b841f606d410.jpg",
+            "width": 1600,
+            "height": 864,
+            "digest": "f7a34cc4f79d82c37e42d8bb613edeb3fe6859c63a3e61ea24c8b841f606d410"
+          }
+        ]
+      },
+      {
+        "color": "silver shadow",
+        "mpn": "SM-S948BZSQINS",
+        "images": [
+          {
+            "url": "https://images.samsung.com/in/smartphones/galaxy-s26-ultra/buy/product_color_silverShadow_PC.jpg",
+            "label": "Front, back & angle",
+            "description": "Galaxy s26 ultra | 1 TB｜16 GB | Silver shadow",
+            "asset": "/product-gallery/88be79ee067a58cd65bd706cd25ff84ebe9c6e2853e4c70348d2fe6fe0787416.jpg",
+            "width": 1600,
+            "height": 864,
+            "digest": "88be79ee067a58cd65bd706cd25ff84ebe9c6e2853e4c70348d2fe6fe0787416"
+          }
+        ]
+      },
+      {
+        "color": "cobalt violet",
+        "mpn": "SM-S948BZVQINS",
+        "images": [
+          {
+            "url": "https://images.samsung.com/in/smartphones/galaxy-s26-ultra/buy/product_color_cobaltViolet_PC.jpg",
+            "label": "Front, back & angle",
+            "description": " Three Galaxy S26 Ultra phones in Cobalt Violet are set to stand up. Two are arranged together to overlap, with one seen straight from the back view with the rear cameras and an S pen leaning against its side, and the other seen straight from the front view with the screen. The last phone is standing apart, seen slightly angled from the back view with the rear cameras.",
+            "asset": "/product-gallery/28e4a0fd251b57922139d1e8fa3ffb14b70f0cbad77b7fd7293633166a0ab474.jpg",
+            "width": 1600,
+            "height": 864,
+            "digest": "28e4a0fd251b57922139d1e8fa3ffb14b70f0cbad77b7fd7293633166a0ab474"
+          }
+        ]
+      },
+      {
+        "color": "sky blue",
+        "mpn": "SM-S948BLBCINS",
+        "images": [
+          {
+            "url": "https://images.samsung.com/in/smartphones/galaxy-s26-ultra/buy/product_color_skyBlue_PC.jpg",
+            "label": "Front, back & angle",
+            "description": " Three Galaxy S26 Ultra phones in Sky Blue are set to stand up. Two are arranged together to overlap, with one seen straight from the back view with the rear cameras and an S pen leaning against its side, and the other seen straight from the front view with the screen. The last phone is standing apart, seen slightly angled from the back view with the rear cameras.",
+            "asset": "/product-gallery/9c09eccd49538ae216bcdf22588882e1075919b6702de69b8a465c00961548c0.jpg",
+            "width": 1600,
+            "height": 864,
+            "digest": "9c09eccd49538ae216bcdf22588882e1075919b6702de69b8a465c00961548c0"
+          }
+        ]
+      },
+      {
+        "color": "white",
+        "mpn": "SM-S948BZWCINS",
+        "images": [
+          {
+            "url": "https://images.samsung.com/in/smartphones/galaxy-s26-ultra/buy/product_color_white_PC.jpg",
+            "label": "Front, back & angle",
+            "description": " Three Galaxy S26 Ultra phones in White are set to stand up. Two are arranged together to overlap, with one seen straight from the back view with the rear cameras and an S pen leaning against its side, and the other seen straight from the front view with the screen. The last phone is standing apart, seen slightly angled from the back view with the rear cameras.",
+            "asset": "/product-gallery/3707ff397e4cefa241b9ebc19e6d9cfafe92a314eeea6585e447086c0f9d1b8a.jpg",
+            "width": 1600,
+            "height": 864,
+            "digest": "3707ff397e4cefa241b9ebc19e6d9cfafe92a314eeea6585e447086c0f9d1b8a"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "model": "Galaxy S26",
+    "brand": "Samsung",
+    "sourceUrl": "https://www.samsung.com/in/smartphones/galaxy-s26/buy/",
+    "aliases": [],
+    "variants": [
+      {
+        "color": "black",
+        "mpn": "SM-S942BZKQINS",
+        "images": [
+          {
+            "url": "https://images.samsung.com/in/smartphones/galaxy-s26/buy/product_color_black_PC.jpg",
+            "label": "Front, back & angle",
+            "description": " Three Galaxy S26 phones in Black are set to stand up. Two are arranged together to overlap, with one seen straight from the back view with the rear cameras and the other seen straight from the front view with the screen. The last phone is standing apart, seen slightly angled from the back view with the rear cameras.",
+            "asset": "/product-gallery/89262d421e82fe77e21e37c1d8fb1d81c79d557117d68e2b085fa02c15bfdcd6.jpg",
+            "width": 1600,
+            "height": 864,
+            "digest": "89262d421e82fe77e21e37c1d8fb1d81c79d557117d68e2b085fa02c15bfdcd6"
+          }
+        ]
+      },
+      {
+        "color": "pink gold",
+        "mpn": "SM-S942BZDQINS",
+        "images": [
+          {
+            "url": "https://images.samsung.com/in/smartphones/galaxy-s26/buy/product_color_pinkGold_PC.jpg",
+            "label": "Front, back & angle",
+            "description": " Three Galaxy S26 phones in Pink Gold are set to stand up. Two are arranged together to overlap, with one seen straight from the back view with the rear cameras and the other seen straight from the front view with the screen. The last phone is standing apart, seen slightly angled from the back view with the rear cameras.",
+            "asset": "/product-gallery/e78ed7cf295c6f45de6cd61fd6962c615b45127576573b0ccdf2a8b9987e0410.jpg",
+            "width": 1600,
+            "height": 864,
+            "digest": "e78ed7cf295c6f45de6cd61fd6962c615b45127576573b0ccdf2a8b9987e0410"
+          }
+        ]
+      },
+      {
+        "color": "silver shadow",
+        "mpn": "SM-S942BZSQINS",
+        "images": [
+          {
+            "url": "https://images.samsung.com/in/smartphones/galaxy-s26/buy/product_color_silverShadow_PC.jpg",
+            "label": "Front, back & angle",
+            "description": " Three Galaxy S26 phones in Silver Shadow are set to stand up. Two are arranged together to overlap, with one seen straight from the back view with the rear cameras and the other seen straight from the front view with the screen. The last phone is standing apart, seen slightly angled from the back view with the rear cameras.",
+            "asset": "/product-gallery/5de63800be44a25667bb0421850ece3b03aeeb9af62190b8079d00645f1e9a35.jpg",
+            "width": 1600,
+            "height": 864,
+            "digest": "5de63800be44a25667bb0421850ece3b03aeeb9af62190b8079d00645f1e9a35"
+          }
+        ]
+      },
+      {
+        "color": "cobalt violet",
+        "mpn": "SM-S942BZVQINS",
+        "images": [
+          {
+            "url": "https://images.samsung.com/in/smartphones/galaxy-s26/buy/product_color_cobaltViolet_PC.jpg",
+            "label": "Front, back & angle",
+            "description": " Three Galaxy S26 phones in Cobalt Violet are set to stand up. Two are arranged together to overlap, with one seen straight from the back view with the rear cameras and the other seen straight from the front view with the screen. The last phone is standing apart, seen slightly angled from the back view with the rear cameras.",
+            "asset": "/product-gallery/da5e8cd264f6e43c700bbb6239c29369d905c49d7319d2d03188141d709d6bfc.jpg",
+            "width": 1600,
+            "height": 864,
+            "digest": "da5e8cd264f6e43c700bbb6239c29369d905c49d7319d2d03188141d709d6bfc"
+          }
+        ]
+      },
+      {
+        "color": "sky blue",
+        "mpn": "SM-S942BLBQINS",
+        "images": [
+          {
+            "url": "https://images.samsung.com/in/smartphones/galaxy-s26/buy/product_color_skyBlue_PC.jpg",
+            "label": "Front, back & angle",
+            "description": " Three Galaxy S26 phones in Sky Blue are set to stand up. Two are arranged together to overlap, with one seen straight from the back view with the rear cameras and the other seen straight from the front view with the screen. The last phone is standing apart, seen slightly angled from the back view with the rear cameras.",
+            "asset": "/product-gallery/b8afe81c3ba8495c663d60d8b4cdafb92d6412e498996f419ec7f2b5dddd8086.jpg",
+            "width": 1600,
+            "height": 864,
+            "digest": "b8afe81c3ba8495c663d60d8b4cdafb92d6412e498996f419ec7f2b5dddd8086"
+          }
+        ]
+      },
+      {
+        "color": "white",
+        "mpn": "SM-S942BZWQINS",
+        "images": [
+          {
+            "url": "https://images.samsung.com/in/smartphones/galaxy-s26/buy/product_color_white_PC.jpg",
+            "label": "Front, back & angle",
+            "description": " Three Galaxy S26 phones in White are set to stand up. Two are arranged together to overlap, with one seen straight from the back view with the rear cameras and the other seen straight from the front view with the screen. The last phone is standing apart, seen slightly angled from the back view with the rear cameras.",
+            "asset": "/product-gallery/2ea34b321b40f646ca0c5835d189bdb0b3edf1e14a340099c87cc21e4c3e05fe.jpg",
+            "width": 1600,
+            "height": 864,
+            "digest": "2ea34b321b40f646ca0c5835d189bdb0b3edf1e14a340099c87cc21e4c3e05fe"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "model": "WH-1000XM6",
+    "brand": "Sony",
+    "sourceUrl": "https://www.sony.co.in/headphones/products/wh-1000xm6",
+    "aliases": [
+      "WH-1000XM6 Wireless Headphones"
+    ],
+    "variants": [
+      {
+        "color": "Manufacturer reference",
+        "images": [
+          {
+            "url": "https://sony.scene7.com/is/image/sonyglobalsolutions/WH1000XM6_360_360-image01?%24originalDimensions%24=&fmt=png-alpha&wid=1600",
+            "label": "Front angle",
+            "description": "Official Sony WH-1000XM6 product rotation",
+            "asset": "/product-gallery/55e64aaa93c46868b39332f5788bfeb852ed5554e7e9f8fb1ff7ee1f0354ffcc.png",
+            "width": 1600,
+            "height": 972,
+            "digest": "55e64aaa93c46868b39332f5788bfeb852ed5554e7e9f8fb1ff7ee1f0354ffcc"
+          },
+          {
+            "url": "https://sony.scene7.com/is/image/sonyglobalsolutions/WH1000XM6_360_360-image09?%24originalDimensions%24=&fmt=png-alpha&wid=1600",
+            "label": "Side angle",
+            "description": "Official Sony WH-1000XM6 product rotation",
+            "asset": "/product-gallery/def492131c004e9903964c909a5b37f0c6731789927e5fbbb68b41b650e80551.png",
+            "width": 1600,
+            "height": 972,
+            "digest": "def492131c004e9903964c909a5b37f0c6731789927e5fbbb68b41b650e80551"
+          },
+          {
+            "url": "https://sony.scene7.com/is/image/sonyglobalsolutions/WH1000XM6_360_360-image17?%24originalDimensions%24=&fmt=png-alpha&wid=1600",
+            "label": "Rear angle",
+            "description": "Official Sony WH-1000XM6 product rotation",
+            "asset": "/product-gallery/cf29536bd203804eae32e7b67e522f198dcc1ef850e4623daf56aa1444eb710c.png",
+            "width": 1600,
+            "height": 972,
+            "digest": "cf29536bd203804eae32e7b67e522f198dcc1ef850e4623daf56aa1444eb710c"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "model": "Pixel 10",
+    "brand": "Google",
+    "sourceUrl": "https://store.google.com/product/pixel_10?hl=en-US",
+    "aliases": [],
+    "variants": [
+      {
+        "color": "Manufacturer reference",
+        "images": [
+          {
+            "url": "https://lh3.googleusercontent.com/f71_0N4DxA4BFHbBF7FuBACdom3Nb2t9k9KsQioESBkVb7akIGzItORBY6Rt17Nld3d729OzIyI2VfOrl_DjFSTGlmtG_cG0Q5TW=s3000-w3000-e365-rw-v0-nu",
+            "description": "Closeup of the back of Pixel 10",
+            "label": "Camera detail",
+            "asset": "/product-gallery/1383ec0bffd1ba3ecc506fa383d7b809da64b20e1ac575a07ad483304f3ffe93.png",
+            "width": 1604,
+            "height": 1200,
+            "digest": "1383ec0bffd1ba3ecc506fa383d7b809da64b20e1ac575a07ad483304f3ffe93"
+          },
+          {
+            "url": "https://lh3.googleusercontent.com/J84G-6Xy4MlokrPhRhoO7-2xOxz8BsmCqry4OhP_exQncUZ4xEE4onStMKP26kdNzY78aSodsOditgZNdSoX6LSxabNOfK0XPaM=s3000-w3000-e365-rw-v0-nu",
+            "description": "Two Pixel 10&#39;s facing opposite directions",
+            "label": "Front & back",
+            "asset": "/product-gallery/c2df54711a222a36428dff3177b06f8cd22644440ed09036e2ec70998956a1f8.png",
+            "width": 1604,
+            "height": 1200,
+            "digest": "c2df54711a222a36428dff3177b06f8cd22644440ed09036e2ec70998956a1f8"
+          },
+          {
+            "url": "https://lh3.googleusercontent.com/WhgVBiBUp3QvS9DhOzAlPdj2nICHrjuYLfRSc6x2RXt01fZnRL4WebCL8qi4IxMmqh5lyk6dkdQB4Fh0vRwW9Zm7K88EYyhQGIgO=s3000-w3000-e365-rw-v0-nu",
+            "description": "Pixel 10 from different three angles: front, back, and side",
+            "label": "Three angles",
+            "asset": "/product-gallery/cc3ad21eecec07e401e8f3cdf6124f8c5e3e1c218e33700137afc7eecec9cb9b.png",
+            "width": 1604,
+            "height": 1200,
+            "digest": "cc3ad21eecec07e401e8f3cdf6124f8c5e3e1c218e33700137afc7eecec9cb9b"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "model": "iPhone 17",
+    "brand": "Apple",
+    "sourceUrl": "https://www.apple.com/in/shop/buy-iphone/iphone-17",
+    "aliases": [],
+    "variants": [
+      {
+        "color": "black",
+        "images": [
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-black-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxb2VRRjNicDE2eUYxNWtxdDZEUE9tUXk4a1JMMHVIajFZM0xweUp1eVU3VFJIMnJUYkhxeFlQUFF6U1JnK1dZZmROL1VCcUxMZGhIeWpHS1Y3Y0ZmQm9HQ2xCSVNBa0hvSld0dy9pTmRHSG4",
+            "label": "Front & back",
+            "description": "iPhone 17, back exterior, black colour, Dual Fusion camera system, front exterior, all screen design, Dynamic Island, thin black display border.",
+            "asset": "/product-gallery/5d248daec0a9536c572c264145a3cc78583ac1d79547ab3a9a6172002bda3249.png",
+            "width": 940,
+            "height": 1112,
+            "digest": "5d248daec0a9536c572c264145a3cc78583ac1d79547ab3a9a6172002bda3249"
+          },
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-black-202509_AV3?wid=1246&hei=518&fmt=jpeg&qlt=90&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxb2VRRjNicDE2eUYxNWtxdDZEUE9tU2pVSXdvdFJEUlVrZHBvTWNyMzhCZlh1VkNuWDZPeGZ3UHJPcStEYUdBWkVRclJCeklRbTBpbnovOUlrTlc5UU9WQWVjeW9Hb01WaktFTmVTRzNtV20",
+            "label": "Design detail",
+            "description": "Manufacturer side and back view",
+            "asset": "/product-gallery/fe5616e372b1e4a66f41fba461cca60cb9e6af201e016fc994acc6279e63affe.jpg",
+            "width": 1246,
+            "height": 518,
+            "digest": "fe5616e372b1e4a66f41fba461cca60cb9e6af201e016fc994acc6279e63affe"
+          },
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-black-202509_AV2?wid=724&hei=540&fmt=jpeg&qlt=90&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxb2VRRjNicDE2eUYxNWtxdDZEUE9tUjZxZmJIdzBBQWpZVTVJdFRoUUcxVloyU1hvUEtRbDVNbTllSjBLTk1lc0Q2K3c3eDN1QlVKV09nQzhyNmV5TTFHQlJWZzByU21DbUFERkJnRlpYeEw",
+            "label": "Camera detail",
+            "description": "iPhone 17, black colour, back exterior, top rounded corners, Dual Fusion camera system, flash, microphone",
+            "asset": "/product-gallery/af53704dc42acaa507d8256452e065a6ab402e4367a0554f4bc9ea7eb9a474b6.jpg",
+            "width": 724,
+            "height": 540,
+            "digest": "af53704dc42acaa507d8256452e065a6ab402e4367a0554f4bc9ea7eb9a474b6"
+          }
+        ]
+      },
+      {
+        "color": "lavender",
+        "images": [
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-lavender-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxcUlHcmZkMUl0cGRrS2JXMzRCZWNFbGUxZTZNR2J3MXhyUEZGV3E0a2FOMW82dGJIRVZNUndyOWVxbHpaUDhyOEtkYzJyNDZucEFPaGl5YjJKbWpsa1ByaGhPYm9zQ2xXbTd5VHZVWklNaVJmbW94YnYxc1YvNXZ4emJGL0IxNFp3",
+            "label": "Front & back",
+            "description": "iPhone 17, back exterior, lavender colour, Dual Fusion camera system, front exterior, all-screen design, Dynamic Island, thin black display border, side exterior, Action button, volume buttons, Side button, Camera Control button",
+            "asset": "/product-gallery/10a13b0cc1359d53e31c215ed4e2ee900da49d0c9ab35c37b0af395678c05298.png",
+            "width": 940,
+            "height": 1112,
+            "digest": "10a13b0cc1359d53e31c215ed4e2ee900da49d0c9ab35c37b0af395678c05298"
+          },
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-lavender-202509_AV3?wid=1246&hei=518&fmt=jpeg&qlt=90&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxcUlHcmZkMUl0cGRrS2JXMzRCZWNFbDRIUFhhRUk0NjZWa3E1VndUNmhhN294QVhubnpJYkhBYy9LV2VCdjJzSXpNZGEwYVUyTzcvZlg1UkxwTzJQS1V0RzQwUE1GWHlnK3ZkNFYyRFVRNk0",
+            "label": "Design detail",
+            "description": "Manufacturer side and back view",
+            "asset": "/product-gallery/07bb8a291bed271c6b9272e05c3beeea0fc2dd8adcb97fe88d9941495b9c3ee5.jpg",
+            "width": 1246,
+            "height": 518,
+            "digest": "07bb8a291bed271c6b9272e05c3beeea0fc2dd8adcb97fe88d9941495b9c3ee5"
+          },
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-lavender-202509_AV2?wid=724&hei=540&fmt=jpeg&qlt=90&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxcUlHcmZkMUl0cGRrS2JXMzRCZWNFazhoSGozaDhHYjRWeWk3WVBoTXNuNnppRFFUQWNsM2txTVJoMG04WVAwREFYUldRZVYxMHFkRFZrQVZuaWMwSkR4MllpU2FhU1VMNEZndkhvL0N1bFc",
+            "label": "Camera detail",
+            "description": "iPhone 17, lavender colour, back exterior, top rounded corners, Dual Fusion camera system, flash, microphone",
+            "asset": "/product-gallery/feba462053cb1f1967ae74226fb636c32c54e774c4c0dd7f32e774609f8838fc.jpg",
+            "width": 724,
+            "height": 540,
+            "digest": "feba462053cb1f1967ae74226fb636c32c54e774c4c0dd7f32e774609f8838fc"
+          }
+        ]
+      },
+      {
+        "color": "sage",
+        "images": [
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-sage-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxcldEenhQbG0wTEZiekdTaVhUYlUxMm90UXgrbW1MeGRWY29mYy9tbTZ6cnNjcXQ1U2FBY2RzWU80SEN4Z1NYZXA4TndFSGFWdWZMa21CRXlrUm45elo4M2hTWDRvMU1pdlFqeUlYcXMyblo",
+            "label": "Front & back",
+            "description": "iPhone 17, back exterior, sage colour, Dual Fusion camera system, front exterior, all screen design, Dynamic Island, thin black display border, side exterior, Action button, volume buttons, Side button, Camera Control button",
+            "asset": "/product-gallery/be2a1298bcc53d8542b0ad4924381d0e499da5536472198219d082b40eabed06.png",
+            "width": 940,
+            "height": 1112,
+            "digest": "be2a1298bcc53d8542b0ad4924381d0e499da5536472198219d082b40eabed06"
+          },
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-sage-202509_AV3?wid=1246&hei=518&fmt=jpeg&qlt=90&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxcldEenhQbG0wTEZiekdTaVhUYlUxMWVDQnRSQTlYSk9Fb3k0eVZZNkpsWk1HdERxc1JTR0JKeGRITUM3NTliOWU3b0V1NXZGU0JHTlZ2dFJYemRBZi9Qa2h4eC96Y0VCY1pWbTI2N1d2YzQ",
+            "label": "Design detail",
+            "description": "Manufacturer side and back view",
+            "asset": "/product-gallery/c6f2d7f7824f9b776ea0f388fe6ff5323563ff04b306834b60fb8817338734da.jpg",
+            "width": 1246,
+            "height": 518,
+            "digest": "c6f2d7f7824f9b776ea0f388fe6ff5323563ff04b306834b60fb8817338734da"
+          },
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-sage-202509_AV2?wid=724&hei=540&fmt=jpeg&qlt=90&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxcldEenhQbG0wTEZiekdTaVhUYlUxM3p5Mk5RT1VHclJLR0RGN3hzTHlqYnRxZ2J2OHpGVFFJZTlERDByMng1Q0QyTkNERHVqSk12b05selRrakVBT3VsOWp5VTdJeEtTdUM5MWR3V1UxOVY",
+            "label": "Camera detail",
+            "description": "iPhone 17, sage colour, back exterior, top rounded corners, Dual Fusion camera system, flash, microphone",
+            "asset": "/product-gallery/b7f1d0290488f4555f2e8cf62e784fa924b367dc76d9a92e168dc4376d8d65f4.jpg",
+            "width": 724,
+            "height": 540,
+            "digest": "b7f1d0290488f4555f2e8cf62e784fa924b367dc76d9a92e168dc4376d8d65f4"
+          }
+        ]
+      },
+      {
+        "color": "mistblue",
+        "images": [
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-mistblue-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxaFUrdlByZTJvbHVPZlZpd2VmTDUrWmUxZTZNR2J3MXhyUEZGV3E0a2FOMW82dGJIRVZNUndyOWVxbHpaUDhyOEtkYzJyNDZucEFPaGl5YjJKbWpsa08xVThmOTkxMWhWOVBQckkvdTU4MWlmbW94YnYxc1YvNXZ4emJGL0IxNFp3",
+            "label": "Front & back",
+            "description": "iPhone 17, back exterior, mist blue colour, Dual Fusion camera system, front exterior, all screen design, Dynamic Island, thin black display border, side exterior, Action button, volume buttons, Side button, Camera Control button",
+            "asset": "/product-gallery/4e5ac5ceaaf589921422be5153e71dc2fce44798142989336bf2303e635b2c14.png",
+            "width": 940,
+            "height": 1112,
+            "digest": "4e5ac5ceaaf589921422be5153e71dc2fce44798142989336bf2303e635b2c14"
+          },
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-mistblue-202509_AV3?wid=1246&hei=518&fmt=jpeg&qlt=90&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxaFUrdlByZTJvbHVPZlZpd2VmTDUrWjRIUFhhRUk0NjZWa3E1VndUNmhhN294QVhubnpJYkhBYy9LV2VCdjJzSXpNZGEwYVUyTzcvZlg1UkxwTzJQS1dmYU1abVdNaUl4dWxRUGFMb05ER0k",
+            "label": "Design detail",
+            "description": "Manufacturer side and back view",
+            "asset": "/product-gallery/98f4bed95f2effe95fcf05f9f0baff62cd41e6bfecac4aec5de46bd43d30da4e.jpg",
+            "width": 1246,
+            "height": 518,
+            "digest": "98f4bed95f2effe95fcf05f9f0baff62cd41e6bfecac4aec5de46bd43d30da4e"
+          },
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-mistblue-202509_AV2?wid=724&hei=540&fmt=jpeg&qlt=90&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxaFUrdlByZTJvbHVPZlZpd2VmTDUrWThoSGozaDhHYjRWeWk3WVBoTXNuNnppRFFUQWNsM2txTVJoMG04WVAwREFYUldRZVYxMHFkRFZrQVZuaWMwSkJGZzRIRERpNldDbHhJWmg3dWt4Z3M",
+            "label": "Camera detail",
+            "description": "iPhone 17, mist blue colour, back exterior, top rounded corners, Dual Fusion camera system, flash, microphone",
+            "asset": "/product-gallery/f11afec8b3d3abae94facda3255ec7af776cf467003470700cb53d81c9067c7c.jpg",
+            "width": 724,
+            "height": 540,
+            "digest": "f11afec8b3d3abae94facda3255ec7af776cf467003470700cb53d81c9067c7c"
+          }
+        ]
+      },
+      {
+        "color": "white",
+        "images": [
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-white-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxcXFXRXVNZU9PTnQ3OTN2dlJVVVVMMHk4a1JMMHVIajFZM0xweUp1eVU3VFJIMnJUYkhxeFlQUFF6U1JnK1dZZmROL1VCcUxMZGhIeWpHS1Y3Y0ZmQnBVMUNrVVRWbmRmYm1MQVF2SjUyRDU",
+            "label": "Front & back",
+            "description": "iPhone 17, back exterior, white colour, Dual Fusion camera system, front exterior, all screen design, Dynamic Island, thin black display border, side exterior, Action button, volume buttons, Side button, Camera Control button",
+            "asset": "/product-gallery/e96019264ed4e9ca341e33d742eb71579a4e6ca3de87c912e56d581af13f1f4b.png",
+            "width": 940,
+            "height": 1112,
+            "digest": "e96019264ed4e9ca341e33d742eb71579a4e6ca3de87c912e56d581af13f1f4b"
+          },
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-white-202509_AV3?wid=1246&hei=518&fmt=jpeg&qlt=90&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxcXFXRXVNZU9PTnQ3OTN2dlJVVVVMMmpVSXdvdFJEUlVrZHBvTWNyMzhCZlh1VkNuWDZPeGZ3UHJPcStEYUdBWkVRclJCeklRbTBpbnovOUlrTlc5UU8vSVJaZWU1VEUxVVYwZkpidDJ6WU4",
+            "label": "Design detail",
+            "description": "Manufacturer side and back view",
+            "asset": "/product-gallery/5bef874f209e9737d5a121f37d0d8a9f52fa21aa22760b18510224c8ea81d89a.jpg",
+            "width": 1246,
+            "height": 518,
+            "digest": "5bef874f209e9737d5a121f37d0d8a9f52fa21aa22760b18510224c8ea81d89a"
+          },
+          {
+            "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-white-202509_AV2?wid=724&hei=540&fmt=jpeg&qlt=90&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxcXFXRXVNZU9PTnQ3OTN2dlJVVVVMMTZxZmJIdzBBQWpZVTVJdFRoUUcxVloyU1hvUEtRbDVNbTllSjBLTk1lc0Q2K3c3eDN1QlVKV09nQzhyNmV5TTN5QnNHY0VEcFBvUUJFS2phUkVjTmU",
+            "label": "Camera detail",
+            "description": "iPhone 17, white colour, back exterior, top rounded corners, Dual Fusion camera system, flash, microphone",
+            "asset": "/product-gallery/e8464627704c6d6ddcfb1fe7a833bb8cf236ca84a2bc0e0bbd9a202f685a9863.jpg",
+            "width": 724,
+            "height": 540,
+            "digest": "e8464627704c6d6ddcfb1fe7a833bb8cf236ca84a2bc0e0bbd9a202f685a9863"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "model": "iPhone 17 Pro",
+    "brand": "Apple",
+    "sourceUrl": "https://www.apple.com/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max/",
+    "aliases": [],
+    "variants": [
+      {
+        "color": "cosmic orange",
+        "images": [
+          {
+            "url": "https://www.apple.com/newsroom/images/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max/article/Apple-iPhone-17-Pro-cosmic-orange-250909_inline.jpg.large_2x.jpg",
+            "description": "A front and back view of two iPhone 17 Pro devices.",
+            "label": "Front & back",
+            "asset": "/product-gallery/ffa8a5580c24fc18cbe57468545e122890bba6fdbbdb1ff13a98b28e83fd883f.jpg",
+            "width": 1306,
+            "height": 1306,
+            "digest": "ffa8a5580c24fc18cbe57468545e122890bba6fdbbdb1ff13a98b28e83fd883f"
+          },
+          {
+            "url": "https://www.apple.com/newsroom/images/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max/article/Apple-iPhone-17-Pro-camera-close-up-250909_big.jpg.large_2x.jpg",
+            "description": "A close-up view of the back of iPhone 17 Pro.",
+            "label": "Camera detail",
+            "asset": "/product-gallery/b43632a96b6e3c5ac774ff9f29a13027536e4b31bca91e9090bec523e503b878.jpg",
+            "width": 1960,
+            "height": 1103,
+            "digest": "b43632a96b6e3c5ac774ff9f29a13027536e4b31bca91e9090bec523e503b878"
+          },
+          {
+            "url": "https://www.apple.com/newsroom/images/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max/article/Apple-iPhone-17-Pro-iOS-26-Liquid-Glass-Lock-Screen-250909_inline.jpg.large_2x.jpg",
+            "description": "iPhone 17 Pro shows the Lock Screen in iOS 26.",
+            "label": "Display view",
+            "asset": "/product-gallery/1078949bb4ce60801d2aae40027cc8aca606ce3f08e1bbf0060353f7af7e9473.jpg",
+            "width": 1306,
+            "height": 1828,
+            "digest": "1078949bb4ce60801d2aae40027cc8aca606ce3f08e1bbf0060353f7af7e9473"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "model": "MacBook Air M4 13-inch",
+    "brand": "Apple",
+    "sourceUrl": "https://support.apple.com/en-in/122209",
+    "aliases": [
+      "MacBook Air 13-inch M4"
+    ],
+    "variants": [
+      {
+        "color": "Manufacturer reference",
+        "images": [
+          {
+            "url": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/mba-13inch-15inch.png",
+            "label": "Product reference",
+            "description": "Apple’s illustration on the 13-inch M4 technical specifications page.",
+            "asset": "/product-gallery/e11642c81dce446b3f43501a549a9ad3b677ae647d9cfe9a3d29f1d81cd4bfda.png",
+            "width": 1000,
+            "height": 1000,
+            "digest": "e11642c81dce446b3f43501a549a9ad3b677ae647d9cfe9a3d29f1d81cd4bfda"
+          },
+          {
+            "url": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/122209-122210-macbook-air-uk-portimage-1.png",
+            "label": "Ports · first side",
+            "description": "Apple’s illustration on the 13-inch M4 technical specifications page.",
+            "asset": "/product-gallery/2dc02a67b0fe896cfbbe7134348c529381bdef3e1e8117a4dbf2cc7add1ea3bf.png",
+            "width": 1000,
+            "height": 300,
+            "digest": "2dc02a67b0fe896cfbbe7134348c529381bdef3e1e8117a4dbf2cc7add1ea3bf"
+          },
+          {
+            "url": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/122209-122210-macbook-air-uk-portimage-2.png",
+            "label": "Ports · opposite side",
+            "description": "Apple’s illustration on the 13-inch M4 technical specifications page.",
+            "asset": "/product-gallery/234fbcb74a0d89e02568b453e4e1367b5e8f7ce0c97df1f3bfd17994d35baa53.png",
+            "width": 1000,
+            "height": 300,
+            "digest": "234fbcb74a0d89e02568b453e4e1367b5e8f7ce0c97df1f3bfd17994d35baa53"
+          }
+        ]
+      }
+    ]
+  }
+]

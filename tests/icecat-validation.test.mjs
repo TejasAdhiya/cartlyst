@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {build} from 'esbuild';
+const built=await build({entryPoints:['lib/icecat-images.ts'],bundle:true,format:'esm',platform:'node',write:false,plugins:[{name:'fixtures',setup(b){b.onResolve({filter:/^cloudflare:workers$/},()=>({path:'env',namespace:'fixture'}));b.onResolve({filter:/^\.\/server$/},()=>({path:'server',namespace:'fixture'}));b.onLoad({filter:/.*/,namespace:'fixture'},args=>({contents:args.path==='env'?"export const env={ICECAT_API_TOKEN:'test-api',ICECAT_CONTENT_TOKEN:'test-content'};":"export const database=()=>({prepare:()=>({bind(){return this},first:async()=>null,run:async()=>({})})});export const bucket=()=>({head:async()=>null,put:async()=>{throw new Error('No rejected image may be stored')}});"}));}}]});
+const {lookupIcecatImages}=await import('data:text/javascript;base64,'+Buffer.from(built.outputFiles[0].text).toString('base64'));
+const base={IcecatId:1,Title:'Apple iPhone 16 128GB Black',Brand:'Apple',ProductName:'iPhone 16',BrandPartCode:'MODEL-BLACK',GTIN:['12345678']};const original=globalThis.fetch;let body;
+globalThis.fetch=async()=>new Response(JSON.stringify(body),{headers:{'content-type':'application/json'}});
+try{
+ const cases=[['Apple iPhone 16','Apple',{icecat_id:'1'},{...base,IcecatId:2},/identifiers disagree/],['Apple iPhone 16','Apple',{mpn:'WRONG'},base,/identifiers disagree/],['Apple iPhone 16','Apple',{gtin:'87654321'},base,/identifiers disagree/],['Apple iPhone 16 White','Apple',{icecat_id:'1'},base,/colour or storage/],['Apple iPhone 16 256GB','Apple',{icecat_id:'1'},base,/colour or storage/],['Apple iPhone 16','Apple',{icecat_id:'1'},{...base,Title:'Apple iPhone 16 Pro 128GB Black'},/different brand or phone variant/],['Samsung Galaxy S26','Samsung',{icecat_id:'1'},{...base,Brand:'Samsung',Title:'Samsung Galaxy S26 Plus'},/different brand or phone variant/]];
+ for(const [name,brand,ids,info,message] of cases){body={data:{GeneralInfo:info,Gallery:[]}};const result=await lookupIcecatImages(name,brand,ids);assert.equal(result.images.length,0);assert.match(result.message,message);}
+ body={data:{GeneralInfo:base,Gallery:[{Type:'BrandLogo',Pic:'https://images.icecat.biz/logo.jpg'}]}};const logo=await lookupIcecatImages('Apple iPhone 16','Apple',{icecat_id:'1'});assert.equal(logo.images.length,0);
+ console.log('Passed catalog ID/MPN/GTIN agreement, requested colour/storage, iPhone Pro and Galaxy Plus mismatches, and brand-logo exclusion.');
+}finally{globalThis.fetch=original;}
