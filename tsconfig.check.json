@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "app/**/*.ts",
+    "app/**/*.tsx",
+    "lib/**/*.ts",
+    "db/**/*.ts",
+    "cloudflare-env.d.ts",
+    "vite.config.ts",
+    "next.config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "examples",
+    ".next",
+    "dist"
+  ],
+  "compilerOptions": {
+    "incremental": false
+  }
+}

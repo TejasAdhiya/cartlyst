@@ -56,3 +56,13 @@ The Vercel build uses the standard Next.js compiler and generates .next/routes-m
 Vercel serves the frontend at /. /workspace redirects to the existing Cloudflare-hosted workspace. Optionally set RETAIL_WORKSPACE_URL in Vercel to change that destination. Do not configure admin secrets or expect D1/R2-backed inventory APIs to run on Vercel.
 
 The existing Cloudflare/Sites workflow still uses npm run build. Its routes and persistent storage are unchanged.
+
+## Persistent local prototype and product catalog
+Local development keeps the SQLite database and uploaded files in .wrangler/state. Startup applies pending Drizzle migrations without resetting records, and writes a snapshot in .wrangler/backups before a schema upgrade. In local development only, store records are shared across browser sessions on this computer. The production build does not enable that shared prototype mode; stores remain protected by retailer cookies or their trusted platform user identity.
+
+The product catalog now supports editing name, SKU, brand, model, category, price, offers and stock. Card controls atomically record sales/restocks, prevent negative quantities, and use request IDs to prevent duplicate adjustments. The editor rejects outdated saves rather than overwriting another change. Matching products retain their photos and adjustment request IDs across spreadsheet replacements.
+
+Photo lookup runs after inventory saves, in batches of three, using manufacturer pages where recognized and public image search otherwise. Matches are cached for seven days and misses for five minutes. Duplicate image resolutions are collapsed. Web matches are suggestions requiring model/colour review, not guaranteed visual identification. Each product has three gallery slots and accepts JPG/PNG/WebP uploads up to 3 MB or public HTTPS image links. Unmatched products need retailer-supplied photos; no unrelated or generated product photos are inserted. Uploaded photos live in R2 and are served through store-authorized requests.
+
+Source checking across both build targets: node node_modules/typescript/bin/tsc --noEmit -p tsconfig.check.json
+Product identity/link checks: node --experimental-strip-types tests/product-identification.test.ts

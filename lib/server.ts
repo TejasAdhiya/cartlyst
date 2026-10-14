@@ -1,6 +1,8 @@
 import { env } from 'cloudflare:workers';
 export function database(){if(!env.DB)throw new Error('Inventory storage is unavailable. Please try again.');return env.DB;}
 export function bucket(){if(!env.BUCKET)throw new Error('File storage is unavailable. Please try again.');return env.BUCKET;}
+export function localPrototype(){return env.CARTLYST_LOCAL_PROTOTYPE==='1';}
+export function ownerIdentity(req:Request){return req.headers.get('oai-authenticated-user-id')||null;}
 export async function hash(value:string){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))).map(x=>x.toString(16).padStart(2,'0')).join('');}
 export function cookie(req:Request,name:string){return req.headers.get('cookie')?.split(';').map(x=>x.trim()).find(x=>x.startsWith(name+'='))?.slice(name.length+1)??'';}
 export function sameOrigin(req:Request){const origin=req.headers.get('origin');if(origin&&origin!==new URL(req.url).origin)throw new Error('Request origin is not allowed.');}
@@ -10,4 +12,4 @@ export async function admin(req:Request){const [expiry,sig]=cookie(req,'cl_admin
 export async function login(password:string){const expected=secrets().password;if(!expected)throw new Error('Admin access is not configured.');if(await hash(password)!==await hash(expected))return null;const expiry=String(Date.now()+86400000);return expiry+'.'+await signature(expiry);}
 export const secureCookie=(req:Request,name:string,value:string,maxAge:number)=>name+'='+value+'; HttpOnly; SameSite=Strict; Path=/; Max-Age='+maxAge+(new URL(req.url).protocol==='https:'?'; Secure':'');
 export function failure(error:unknown){console.error(error);return Response.json({error:error instanceof Error?error.message:'Unable to complete this request.'},{status:400});}
-export async function canManage(req:Request,storeId:string){const row=await database().prepare('SELECT owner_hash FROM stores WHERE id = ?').bind(storeId).first<{owner_hash:string}>();return !!row&&!!cookie(req,'cl_retailer')&&row.owner_hash===await hash(cookie(req,'cl_retailer'));}
+export async function canManage(req:Request,storeId:string){const row=await database().prepare('SELECT owner_hash,owner_identity FROM stores WHERE id = ?').bind(storeId).first<{owner_hash:string;owner_identity:string|null}>();return !!row&&(localPrototype()||!!ownerIdentity(req)&&row.owner_identity===ownerIdentity(req)||!!cookie(req,'cl_retailer')&&row.owner_hash===await hash(cookie(req,'cl_retailer')));}

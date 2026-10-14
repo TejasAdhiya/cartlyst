@@ -1,4 +1,5 @@
 import vinext from "vinext";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import hostingConfig from "./.openai/hosting.json";
 import { readExecutionProfile } from "./scripts/execution-profile.mjs";
@@ -65,12 +66,14 @@ export default defineConfig(async ({ command }) => {
       sites({ mockAuth: !managedLinux }),
       connectorPreview(),
       cloudflare({
+        persistState: { path: fileURLToPath(new URL('./.wrangler/state', import.meta.url)) },
         viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] },
         inspectorPort: false,
         config: {
           ...localBindingConfig,
           ...(command === "serve"
             ? {
+                vars: { CARTLYST_LOCAL_PROTOTYPE: "1" },
                 services: [
                   {
                     binding: "CONNECTORS",
