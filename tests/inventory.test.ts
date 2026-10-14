@@ -11,3 +11,7 @@ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to
 const buffer=XLSX.write(wb,{type:'array',bookType:'xlsx'});assert.equal(readSheets(buffer)[0].name,'Products');
 const csv=new TextEncoder().encode('Product Name,Qty,Price,Offer\nJBL Flip,7,"9,999",Sale\n');const csvSheets=readSheets(csv.buffer);const cd=detectHeader(csvSheets[0].rows);assert.equal(normalizeRows(csvSheets[0].rows,cd.row,cd.mapping)[0].category,'Audio');
 console.log('Passed: messy headers, categories, totals, quantities, prices, offers, XLSX and CSV.');
+
+const catalogRows=[['Product','SKU','EAN','MPN','Icecat ID'],['Dell G5 5587','STORE-1','5397184119709','5587-9709','56195846']];
+const catalog=detectHeader(catalogRows);const identified=normalizeRows(catalogRows,catalog.row,catalog.mapping)[0];assert.equal(identified.gtin,'5397184119709');assert.equal(identified.mpn,'5587-9709');assert.equal(identified.icecat_id,'56195846');assert.equal(identified.sku,'STORE-1');
+console.log('Passed separate store SKU, barcode, MPN and Icecat ID imports.');

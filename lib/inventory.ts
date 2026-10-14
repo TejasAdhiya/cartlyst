@@ -1,13 +1,14 @@
 import * as XLSX from 'xlsx';
 export const categories=['Phones','Laptops','Tablets','TVs & Displays','Audio','Appliances','Accessories','Other'];
-export type Product={name:string;sku:string;category:string;quantity:number|null;price:number|null;offer:string;review?:boolean;issue?:string};
+export type Product={name:string;sku:string;category:string;quantity:number|null;price:number|null;offer:string;gtin?:string;mpn?:string;icecat_id?:string;review?:boolean;issue?:string};
 export type Store={id:string;name:string;retailer:string;city:string;address:string;phone:string;created_at:string;updated_at:string;product_count:number;units:number;low_stock:number;can_manage?:boolean};
-export const fields=['name','sku','quantity','price','offer','category'] as const;
+export const fields=['name','sku','quantity','price','offer','category','gtin','mpn','icecat_id'] as const;
 export type Field=typeof fields[number];
 export type Mapping=Record<Field,number>;
 const aliases:Record<Field,string[]>={
+ gtin:['gtin','ean','upc','barcode','ean code','gtin code'],mpn:['mpn','manufacturer part number','part number','brand part code'],icecat_id:['icecat id','icecat product id'],
  name:['product','product name','item','item name','description','model','model name','article','material description','particulars','product description'],
- sku:['sku','item code','product code','code','article code','barcode','serial number'],
+ sku:['sku','item code','product code','code','article code','serial number'],
  quantity:['quantity','qty','stock','stock qty','available','available qty','units','balance','closing stock','on hand','inventory','stock on hand'],
  price:['price','selling price','sale price','mrp','rate','amount','unit price','price inr','offer price'],
  offer:['offer','offers','promotion','discount','deal','sale','remarks','bank offer'],
@@ -48,7 +49,7 @@ export function normalizeRows(rows:unknown[][],start:number,mapping:Mapping):Pro
  const qty=numeric(row[mapping.quantity]),price=numeric(row[mapping.price]);
  const category=suggestCategory(name,clean(row[mapping.category]));
  const issue=qty!==null&&(!Number.isFinite(qty)||qty<0||!Number.isInteger(qty))?'Enter a whole, non-negative stock quantity':price!==null&&(!Number.isFinite(price)||price<0)?'Enter a valid price':'';
- result.push({name,sku:clean(row[mapping.sku]),category,quantity:Number.isFinite(qty)?qty:null,price:Number.isFinite(price)?price:null,offer:clean(row[mapping.offer]),review:category==='Other',issue});
+ result.push({name,sku:clean(row[mapping.sku]),category,quantity:Number.isFinite(qty)?qty:null,price:Number.isFinite(price)?price:null,offer:clean(row[mapping.offer]),gtin:clean(row[mapping.gtin]),mpn:clean(row[mapping.mpn]),icecat_id:clean(row[mapping.icecat_id]),review:category==='Other',issue});
  }return result;
 }
 export function readSheets(data:ArrayBuffer){

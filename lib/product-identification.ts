@@ -1,6 +1,14 @@
-﻿export type ProductImage={id:string;url:string;sourceUrl?:string;label:string;origin:'web'|'upload'|'manual';objectKey?:string};
+﻿export type ProductImage={id:string;url:string;sourceUrl?:string;label:string;origin:'web'|'icecat'|'upload'|'manual';objectKey?:string};
 const brands=[['Apple',/\b(apple|iphone|ipad|macbook|airpods|imac)\b/i],['Samsung',/\b(samsung|galaxy)\b/i],['Sony',/\b(sony|bravia|playstation)\b/i],['Lenovo',/\b(lenovo|thinkpad|ideapad)\b/i],['Dell',/\b(dell|inspiron|latitude|alienware)\b/i],['HP',/\b(hp|hewlett|pavilion|victus)\b/i],['ASUS',/\b(asus|vivobook|zenbook|rog)\b/i],['Acer',/\b(acer|aspire|predator)\b/i],['JBL',/\bjbl\b/i],['OnePlus',/\boneplus\b/i],['Google',/\b(google|pixel)\b/i],['Xiaomi',/\b(xiaomi|redmi|poco)\b/i],['LG',/\blg\b/i],['Whirlpool',/\bwhirlpool\b/i],['Bose',/\bbose\b/i]] as const;
 export function identifyProduct(name:string){const normalized=name.trim().replace(/\s+/g,' ');const brand=brands.find(([,pattern])=>pattern.test(normalized))?.[0]||'';const model=normalized.replace(/\b\d+\s?(gb|tb|ram)\b/gi,'').replace(/\b(black|white|silver|blue|orange|cosmic|deep|grey|gray|gold|green|red)\b/gi,'').replace(/[(),]/g,' ').replace(/\s+/g,' ').trim();return {brand,model,query:(brand&&!model.toLowerCase().includes(brand.toLowerCase())?brand+' ':'')+model,confidence:brand?'brand-matched':'needs-review'};}
 export function safeImageUrl(value:string){if(value.length>2048)return false;try{const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password||u.port)return false;const host=u.hostname.toLowerCase();if(!host.includes('.')||/^(localhost|127\.|0\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host)||host.endsWith('.local')||host.includes(':'))return false;return true;}catch{return false;}}
 export function readImages(value:unknown):ProductImage[]{try{const p=typeof value==='string'?JSON.parse(value):value;return Array.isArray(p)?p.slice(0,3):[];}catch{return [];}}
 
+
+export function compatibleModel(candidate:string,requested:string){
+ try{candidate=decodeURIComponent(candidate);}catch{}
+ const models=(s:string)=>[...s.toLowerCase().replace(/[_-]/g,' ').matchAll(/iphone\s*(\d+)\s*(pro\s*max|pro|plus|mini|e)?\b/g)].map(m=>m.slice(1).map(v=>(v||'').replace(/\s/g,'')).join(':'));
+ const expected=models(requested)[0];return !expected||models(candidate).every(actual=>actual===expected);
+}
+export type PhotoIdentifiers={gtin?:string;mpn?:string;icecat_id?:string};
+export function photoIdentifiers(value:PhotoIdentifiers){for(const v of [value.gtin,value.mpn,value.icecat_id])if(v!==undefined&&typeof v!=='string')throw new Error('Product identifiers must be text.');const out={gtin:(value.gtin||'').trim(),mpn:(value.mpn||'').trim(),icecat_id:(value.icecat_id||'').trim()};if(out.gtin&&!/^(\d{8}|\d{12,14})$/.test(out.gtin))throw new Error('Enter an 8, 12, 13 or 14 digit barcode.');if(out.icecat_id&&!/^\d{1,12}$/.test(out.icecat_id))throw new Error('Enter a numeric Icecat ID.');if(out.mpn.length>200)throw new Error('Manufacturer part number is too long.');return out;}
