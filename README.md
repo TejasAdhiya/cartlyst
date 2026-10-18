@@ -7,7 +7,7 @@ An animated one-page brand frontend and a separate retail inventory workspace.
 - /workspace — Retailer and admin dashboards.
 - /api — Existing server-side registration, inventory and admin endpoints.
 
-The frontend is presentation-only. The conversation studio uses illustrative data and does not place real calls. Tejas Adhiya is credited as the founder. No signup, payment, or lead collection is connected.
+The conversation studio uses illustrative store data and AI-generated speech for a fixed sample dialogue. It does not place real calls or record visitor audio. Tejas Adhiya is credited as the founder. No signup, payment, or lead collection is connected.
 
 The frontend lives in app/landing.tsx and app/landing.css. The existing dashboard remains in app/dashboard.tsx and is rendered by app/workspace/page.tsx. The two experiences share the application while keeping their interface and styling separate.
 
@@ -15,7 +15,7 @@ The frontend lives in app/landing.tsx and app/landing.css. The existing dashboar
 Requires Node.js 22.13 or later.
 
 Install: npm ci
-Configure: copy .env.example to .env and set ADMIN_PASSWORD plus a long random ADMIN_SESSION_SECRET.
+Configure: copy .env.example to .env and set ADMIN_PASSWORD, a long random ADMIN_SESSION_SECRET, and OPENAI_API_KEY for natural voice previews.
 Start: npm run dev
 Build: npm run build
 
@@ -39,7 +39,7 @@ The import supports Excel (.xlsx, .xls) and CSV, messy title/header rows, editab
 
 Store, product and import records are durable in D1. Original spreadsheets are retained in R2. Admin credentials belong in runtime secrets and are never embedded in frontend code or committed.
 
-Category suggestions currently use product-name/category-hint rules, not a language-model service. Voice calling and sentiment analysis are future work.
+Category suggestions currently use product-name/category-hint rules, not a language-model service. Live phone calling and sentiment analysis are future work; the landing-page voice is an AI-generated preview of fixed sample lines.
 
 ## Brand artwork
 Asset: public/images/cartlyst-sonic.webp
@@ -51,9 +51,9 @@ The purchased custom domain has not been configured because its name and DNS det
 ## Vercel frontend deployment
 Import the repository in Vercel with the project root at the repository root. vercel.json selects Next.js, npm run build:vercel, and .next automatically. Node.js is pinned to 22.x.
 
-The Vercel build uses the standard Next.js compiler and generates .next/routes-manifest.json. It includes .tsx page conventions while leaving the Cloudflare-specific .ts API handlers in the separate Vinext build. Imports of ordinary TypeScript modules are still supported.
+The Vercel build uses the standard Next.js compiler and generates .next/routes-manifest.json. It includes .tsx page conventions while leaving the Cloudflare-specific app API handlers in the separate Vinext build. The root api/call-voice.ts function serves the fixed voice preview on Vercel; set OPENAI_API_KEY in Vercel's server environment. Imports of ordinary TypeScript modules are still supported.
 
-Vercel serves the frontend at /. /workspace redirects to the existing Cloudflare-hosted workspace. Optionally set RETAIL_WORKSPACE_URL in Vercel to change that destination. Do not configure admin secrets or expect D1/R2-backed inventory APIs to run on Vercel.
+Vercel serves the frontend at /. /workspace redirects to the existing Cloudflare-hosted workspace. Optionally set RETAIL_WORKSPACE_URL in Vercel to change that destination. Do not configure admin secrets or expect D1/R2-backed inventory APIs to run on Vercel. Generated voice clips are cached by the hosting platform; the first uncached request uses OpenAI speech generation.
 
 The existing Cloudflare/Sites workflow still uses npm run build. Its routes and persistent storage are unchanged.
 

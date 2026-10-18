@@ -1,0 +1,8 @@
+export const callScenarios={
+ stock:{label:'Product availability',short:'Stock',query:'Is the iPhone 17 Pro available?',product:'iPhone 17 Pro',stock:'12 units',signal:'Product + variant matched',conversation:[{who:'customer',text:'Hi, do you have the iPhone 17 Pro in stock?'},{who:'agent',text:'In this example store, yes. There are 12 units in the current inventory.'},{who:'customer',text:'Great. Can I come in this afternoon?'},{who:'agent',text:'Absolutely. I can help you check the variant before you visit.'}]},
+ offers:{label:'Store-specific offers',short:'Offers',query:'What offers can I get on a laptop?',product:'MacBook Air',stock:'4 units',signal:'Store offer matched',conversation:[{who:'customer',text:'I’m looking for a MacBook Air. Are there any offers?'},{who:'agent',text:'This example store has a student offer listed on the MacBook Air.'},{who:'customer',text:'Can I combine that with a bank offer?'},{who:'agent',text:'I would check the store’s offer terms before promising a combined discount.'}]},
+ intent:{label:'Buying intent',short:'Intent',query:'I’m ready to buy. Can you help?',product:'Samsung Galaxy Tab',stock:'8 units',signal:'Purchase timing identified',conversation:[{who:'customer',text:'I need a tablet for work, and I’d like to buy one today.'},{who:'agent',text:'Let’s narrow it down. What is your budget and preferred screen size?'},{who:'customer',text:'Around ₹40,000. I can visit the store after work.'},{who:'agent',text:'Understood. Your purchase timing and budget help the store prepare for your visit.'}]},
+} as const;
+
+export type CallScenario=keyof typeof callScenarios;
+export type CallLine=typeof callScenarios[CallScenario]['conversation'][number];
