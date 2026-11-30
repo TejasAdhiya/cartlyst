@@ -15,7 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Start without credentials
-        run: docker compose up --build --detach
+        run: |
+          test ! -f .env
+          docker compose up --build --detach
       - name: Verify app and catalogue
         run: |
           for attempt in $(seq 1 40); do
@@ -25,6 +27,10 @@ jobs:
           for route in / /workspace /customer /images/cartlyst-mark.webp /api/public-stores; do
             curl --fail --silent "http://127.0.0.1:5173$route" > /dev/null || exit 1
           done
+          html=$(curl --fail --silent http://127.0.0.1:5173/)
+          [[ "$html" == *Cartlyst* ]]
+          admin=$(curl --fail --silent http://127.0.0.1:5173/api/admin)
+          [[ "$admin" == *'"configured":false'* ]]
       - name: Show container logs
         if: failure()
         run: docker compose logs

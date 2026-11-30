@@ -21,6 +21,7 @@ await import("./local-database.mjs");
 
 const runtimeKeys = [
   "ADMIN_PASSWORD",
+  "ADMIN_PASSWORD_HASH",
   "ADMIN_SESSION_SECRET",
   "ICECAT_API_TOKEN",
   "ICECAT_CONTENT_TOKEN",

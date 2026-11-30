@@ -92,6 +92,13 @@
       "when": 1796050014618,
       "tag": "0012_stock_update_history",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1796052573244,
+      "tag": "0013_admin_login_limit",
+      "breakpoints": true
     }
   ]
 }

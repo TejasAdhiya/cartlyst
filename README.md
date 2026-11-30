@@ -102,9 +102,9 @@ docker compose up --build
 
 Open [Cartlyst](http://localhost:5173). The main screen, retailer workspace, sample inventory uploads, and customer catalogue run with no `.env` file. The named volume keeps SQLite and uploaded files across restarts.
 
-To enable customer voice calls, copy `.env.example` to `.env`, set `VAPI_PRIVATE_API_KEY` and `VAPI_PUBLIC_KEY`, and recreate the container with `docker compose up`. Allow the app's origin on the Vapi public key. Browser microphone access requires localhost or HTTPS. Retailer inventory dictation uses browser speech recognition where available and has a typed fallback. To enable the admin dashboard, set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET`.
+To enable customer voice calls, copy `.env.example` to `.env`, set `VAPI_PRIVATE_API_KEY` and `VAPI_PUBLIC_KEY`, and recreate the container with `docker compose up`. Allow the app's origin on the Vapi public key. Browser microphone access requires localhost or HTTPS. Retailer voice stock updates use Vapi for transcription and spoken readback. The adjustment is validated in Cartlyst and saved after spoken confirmation. To enable the admin dashboard, use the ID `admin` and configure `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET`. The server also accepts `ADMIN_PASSWORD_HASH` in `pbkdf2-sha256:<16-byte-hex-salt>:<32-byte-hex-digest>` format at 100,000 iterations. The hash takes precedence.
 
-The Compose setup uses local D1/R2 emulation and binds to localhost by default. Use the deployment below for managed public storage and HTTPS.
+The Compose setup uses local D1/R2 emulation and publishes port 5173 by default. Use the deployment below for managed public storage and HTTPS.
 
 ### Standalone Cloudflare deployment
 
@@ -135,7 +135,7 @@ Enter secrets directly into Wrangler's prompts, never into source files. Enable 
 
 Connect the GitHub repository to a single Railway service. Railway builds its Dockerfile. Attach a persistent volume at `/app/.wrangler` before deploying so inventories, uploads and activity survive releases. Set `RAILWAY_RUN_UID=0` for the mounted directory; the container initializes ownership and drops to the unprivileged Node user before launching Cartlyst.
 
-Set these in the Railway service's **Variables** panel.
+Set these in the Railway service's **Variables** panel. Set `PORT=5173` for the public domain below.
 
 | Variable | Value |
 | --- | --- |

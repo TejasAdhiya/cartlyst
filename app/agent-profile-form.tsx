@@ -4,8 +4,8 @@ import {useState} from 'react';
 import {avatars,type AgentProfile} from '@/lib/agent-profile';
 import AgentAvatar from './agent-avatar';
 
-export default function AgentProfileForm({storeId,profile,onSaved,onCancel}:{
- storeId:string;profile:AgentProfile;onSaved:(profile:AgentProfile)=>void;onCancel?:()=>void;
+export default function AgentProfileForm({storeId,agentId,profile,onSaved,onCancel}:{
+ storeId:string;agentId?:string;profile:AgentProfile;onSaved:(profile:AgentProfile & {id:string})=>void;onCancel?:()=>void;
 }){
  const [displayName,setName]=useState(profile.displayName);
  const [avatar,setAvatar]=useState(profile.avatar);
@@ -15,8 +15,8 @@ export default function AgentProfileForm({storeId,profile,onSaved,onCancel}:{
   if(!displayName.trim()||busy)return;
   setBusy(true);setError('');
   try{
-   const response=await fetch('/api/store-agent',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({storeId,displayName,avatar})});
-   const result=await response.json() as AgentProfile&{error?:string};
+   const response=await fetch('/api/store-agent',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({storeId,agentId,displayName,avatar})});
+   const result=await response.json() as AgentProfile&{id:string;error?:string};
    if(!response.ok)throw Error(result.error||'Could not save your agent.');
    onSaved(result);
   }catch(error){setError((error as Error).message);}

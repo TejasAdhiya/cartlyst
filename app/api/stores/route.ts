@@ -1,5 +1,5 @@
 import { admin, canManage, cookie, database, failure, hash, localPrototype, ownerIdentity, sameOrigin, secureCookie } from '@/lib/server';
-import {ensureWebAgent,syncWebAgent} from '@/lib/web-store-agent';
+import {syncWebAgent} from '@/lib/web-store-agent';
 
 export async function GET(request: Request) {
   try {
@@ -44,10 +44,11 @@ export async function POST(request: Request) {
     const token = cookie(request, 'cl_retailer') || crypto.randomUUID() + crypto.randomUUID();
     const id = crypto.randomUUID();
     const now = new Date().toISOString();
+    const agentId = crypto.randomUUID();
     await database().batch([database().prepare(`INSERT INTO stores (id,name,retailer,city,address,phone,owner_hash,owner_identity,created_at,updated_at)
-      VALUES (?,?,?,?,?,?,?,?,?,?)`).bind(id, name.trim(), retailer.trim(), city.trim(), address.trim(),'',await hash(token), ownerIdentity(request), now, now),database().prepare('INSERT INTO web_store_agents(id,store_id,updated_at) VALUES(?,?,?)').bind(crypto.randomUUID(),id,now)]);
-    let agent=await ensureWebAgent(id);try{agent=await syncWebAgent(id);}catch{/* Preserve the store and its agent identity if Vapi setup needs a retry. */}
-    return Response.json({ id,agentId:agent.id,agentStatus:agent.status }, { headers: { 'Set-Cookie': secureCookie(request, 'cl_retailer', token, 31536000) } });
+      VALUES (?,?,?,?,?,?,?,?,?,?)`).bind(id, name.trim(), retailer.trim(), city.trim(), address.trim(),'',await hash(token), ownerIdentity(request), now, now),database().prepare('INSERT INTO web_store_agents(id,store_id,updated_at) VALUES(?,?,?)').bind(agentId,id,now)]);
+    let agentStatus='draft';try{agentStatus=(await syncWebAgent(id)).status;}catch{/* Preserve the store and its agent identity if Vapi setup needs a retry. */}
+    return Response.json({ id,agentId,agentStatus }, { headers: { 'Set-Cookie': secureCookie(request, 'cl_retailer', token, 31536000) } });
   } catch (error) {
     return failure(error);
   }

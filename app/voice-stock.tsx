@@ -1,40 +1,64 @@
 'use client';
 
 import {useEffect,useRef,useState} from 'react';
-import {Check,Mic,Square} from 'lucide-react';
+import {Mic,Square} from 'lucide-react';
+import type Vapi from '@vapi-ai/web';
 import {parseStockCommand,stockReply,stockVariant,type StockCommand} from '@/lib/stock-command';
+import {voiceErrorMessage} from '@/lib/browser-call';
+import {vapiConstructor} from '@/lib/vapi-client';
+import type {stockVoiceAssistant} from '@/lib/stock-voice';
 import type {SavedProduct} from './product-catalog';
 
-type Recognition = {
- lang:string; start():void; abort():void;
- onresult:((event:{results:ArrayLike<ArrayLike<{transcript:string}>>})=>void)|null;
- onerror:((event:{error:string})=>void)|null; onend:(()=>void)|null;
-};
 export type StockUpdate = {id:string;name:string;before:number|null;after:number;at:string};
-type Proposal = {product:SavedProduct; next:number; id:string};
+type Proposal = {product:SavedProduct;next:number;id:string};
+type Session = {controller:AbortController;sdk?:Vapi;closing?:boolean;timer?:ReturnType<typeof setTimeout>};
+type Phase = 'idle'|'connecting'|'live';
 
-export default function VoiceStock({products,onSaved,onConflict}:{products:SavedProduct[];onSaved:(product:SavedProduct,event:StockUpdate)=>void;onConflict:()=>void}){
- const [language,setLanguage]=useState('en-IN');
- const [listening,setListening]=useState(false),[busy,setBusy]=useState(false);
- const [transcript,setTranscript]=useState(''),[message,setMessage]=useState('');
+function stopSession(session:Session){
+ session.controller.abort();
+ clearTimeout(session.timer);
+ session.sdk?.removeAllListeners();
+ void session.sdk?.stop();
+}
+
+export default function VoiceStock({storeId,products,onSaved,onConflict}:{
+ storeId:string;products:SavedProduct[];
+ onSaved:(product:SavedProduct,event:StockUpdate)=>void;onConflict:()=>void;
+}){
+ const [language,setLanguage]=useState('en-IN'),[phase,setPhase]=useState<Phase>('idle');
+ const [configured,setConfigured]=useState<boolean|null>(null);
+ const [busy,setBusy]=useState(false),[message,setMessage]=useState(''),[transcript,setTranscript]=useState('');
  const [draft,setDraft]=useState<Proposal|null>(null);
- const command=useRef<StockCommand>({});
- const proposal=useRef<Proposal|null>(null);
- const session=useRef<Recognition|null>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null);
- const inFlight=useRef(false),utterance=useRef<SpeechSynthesisUtterance|null>(null);
- const current=useRef({products,onSaved,onConflict});
+ const session=useRef<Session|null>(null),command=useRef<StockCommand>({}),proposal=useRef<Proposal|null>(null);
+ const inFlight=useRef(false),current=useRef({products,onSaved,onConflict});
 
  useEffect(()=>{current.current={products,onSaved,onConflict};},[products,onSaved,onConflict]);
- useEffect(()=>()=>{if(timer.current)clearTimeout(timer.current);if(utterance.current){utterance.current.onend=null;utterance.current.onerror=null;window.speechSynthesis?.cancel();}if(session.current){session.current.onend=null;session.current.abort();}},[]);
+ useEffect(()=>{
+  const controller=new AbortController();
+  void fetch('/api/stock-voice?store='+encodeURIComponent(storeId),{signal:controller.signal})
+   .then(async response=>{if(!response.ok)throw Error();const value=await response.json() as {configured?:boolean};setConfigured(value.configured===true);})
+   .catch(()=>{if(!controller.signal.aborted)setMessage('Could not check Vapi availability.');});
+  return()=>{controller.abort();if(session.current)stopSession(session.current);session.current=null;};
+ },[storeId]);
 
- function cancel(){
-  if(timer.current)clearTimeout(timer.current);
-  if(utterance.current){utterance.current.onend=null;utterance.current.onerror=null;utterance.current=null;window.speechSynthesis?.cancel();}
-  if(session.current){session.current.onend=null;session.current.abort();session.current=null;}
-  command.current={};proposal.current=null;setDraft(null);setListening(false);setTranscript('');setMessage('');
+ function clearProposal(){
+  command.current={};proposal.current=null;setDraft(null);setTranscript('');
  }
 
- async function save(){
+ function stop(status:string){
+  const active=session.current;
+  session.current=null;
+  if(active)stopSession(active);
+  clearProposal();setPhase('idle');setMessage(status);
+ }
+
+ function say(active:Session,text:string,end=false){
+  if(end)active.closing=true;
+  setMessage(text);
+  active.sdk?.say(text,end,false,true);
+ }
+
+ async function save(active:Session){
   const change=proposal.current;
   if(!change||inFlight.current)return;
   inFlight.current=true;setBusy(true);
@@ -43,89 +67,102 @@ export default function VoiceStock({products,onSaved,onConflict}:{products:Saved
     method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({quantity:change.next,version:change.product.version,actionId:change.id}),
    });
-   const data=await response.json() as {product?:SavedProduct;event?:StockUpdate;error?:string};
-   if(response.status===409){cancel();current.current.onConflict();}
-   if(!response.ok||!data.product||!data.event)throw Error(data.error||'Could not save stock. Say confirm to retry.');
-   cancel();current.current.onSaved(data.product,data.event);
-  }catch(error){setMessage((error as Error).message);}
-  finally{setBusy(false);inFlight.current=false;}
- }
-
- function listen(lang=language){
-  if(session.current||inFlight.current)return;
-  const browser=window as Window & {SpeechRecognition?:new()=>Recognition;webkitSpeechRecognition?:new()=>Recognition};
-  const Speech=browser.SpeechRecognition||browser.webkitSpeechRecognition;
-  if(!Speech){setMessage('Voice updates need a browser with speech recognition, such as Chrome.');return;}
-  const speech=new Speech();
-  session.current=speech;speech.lang=lang;
-  let prompt='';
-  function respond(value:string){prompt=value;setMessage(value);}
-
-  speech.onresult=event=>{
-   const value=event.results[0]?.[0]?.transcript?.trim();
-   if(!value)return;
-   const answer=stockReply(value);
-   if(answer==='cancel'){cancel();setMessage('Update cancelled.');return;}
-   if(proposal.current){
-    if(answer==='confirm'){void save();return;}
-    respond('Say confirm to save, or cancel to start over.');return;
-   }
-   setTranscript(value);
-   const parsed=parseStockCommand(value,current.current.products,command.current);
-   command.current=parsed;
-   const product=current.current.products.find(item=>item.id===parsed.productId);
-   const {operation,amount}=parsed;
-   if(!product){
-    const choices=current.current.products.filter(item=>parsed.candidateIds?.includes(item.id)).slice(0,4);
-    if(choices.length){respond('Which variant? '+choices.map(item=>stockVariant(item)||item.sku||item.name).join(', or ')+'.');}
-    else respond('Say the exact product name or SKU, including the variant.');
+   const result=await response.json() as {product?:SavedProduct;event?:StockUpdate;error?:string};
+   if(response.status===409){
+    clearProposal();current.current.onConflict();
+    if(session.current===active)say(active,'Stock changed while we were talking. Say the full update again.');
     return;
    }
-   if(!operation){respond('Did you sell stock, receive stock, or want to set the total?');return;}
-   if(amount===undefined||!Number.isSafeInteger(amount)||amount<0||(operation!=='set'&&amount===0)){respond('Say how many units.');return;}
-   if(operation!=='set'&&product.quantity===null){command.current={productId:product.id};respond('Current stock is unknown. Say “set stock to” and the total on hand.');return;}
-   const next=operation==='set'?amount:product.quantity!+(operation==='sold'?-amount:amount);
-   if(next<0||next>100000000){command.current={productId:product.id};respond('Say a change that leaves stock between zero and 100 million units.');return;}
-   if(next===product.quantity){command.current={productId:product.id};respond('That is already the current stock. Say a different quantity.');return;}
-   const change={product,next,id:crypto.randomUUID()};
-   proposal.current=change;setDraft(change);respond(
-    `${product.name}. Stock will change from ${product.quantity??'unknown'} to ${next}. Say confirm to save, or cancel.`
-   );
-  };
-  speech.onerror=event=>{
-   prompt='';
-   if(event.error!=='aborted')setMessage(event.error==='not-allowed'?'Allow microphone access and try again.':proposal.current?'Tap the mic to say “confirm” or “cancel”.':'I didn’t catch that. Tap the mic to try again.');
-  };
-  speech.onend=()=>{
-   if(session.current!==speech)return;
-   session.current=null;
-   if(!prompt){setListening(false);return;}
-   const resume=()=>{if(timer.current)clearTimeout(timer.current);utterance.current=null;timer.current=setTimeout(()=>listen(lang),220);};
-   if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){resume();return;}
-   const spoken=new SpeechSynthesisUtterance(prompt);
-   spoken.lang=lang;
-   utterance.current=spoken;
-   spoken.onend=resume;spoken.onerror=resume;
-   timer.current=setTimeout(()=>{
-    spoken.onend=null;spoken.onerror=null;window.speechSynthesis.cancel();resume();
-   },9500);
-   window.speechSynthesis.speak(spoken);
-  };
-  try{setListening(true);speech.start();}
-  catch{session.current=null;setListening(false);setMessage('Could not start the microphone. Try again.');}
+   if(!response.ok||!result.product||!result.event)throw Error(result.error||'Could not save stock.');
+   clearProposal();current.current.onSaved(result.product,result.event);
+   if(session.current===active)say(active,language==='hi-IN'?'स्टॉक अपडेट हो गया।':'Stock updated.',true);
+  }catch{
+   if(session.current===active)say(active,'Could not save stock. Say confirm to retry.');
+  }finally{setBusy(false);inFlight.current=false;}
+ }
+
+ function interpret(active:Session,value:string){
+  if(active.closing||inFlight.current)return;
+  const answer=stockReply(value);
+  if(answer==='cancel'){
+   clearProposal();say(active,language==='hi-IN'?'स्टॉक अपडेट रद्द कर दिया।':'Update cancelled.',true);return;
+  }
+  if(proposal.current){
+   if(answer==='confirm')void save(active);
+   else say(active,'Say confirm to save, or cancel.');
+   return;
+  }
+  setTranscript(value);
+  const parsed=parseStockCommand(value,current.current.products,command.current);
+  command.current=parsed;
+  const product=current.current.products.find(item=>item.id===parsed.productId);
+  const {amount,operation}=parsed;
+  if(!product){
+   const variants=current.current.products.filter(item=>parsed.candidateIds?.includes(item.id)).slice(0,4);
+   const choices=variants.map(item=>stockVariant(item)||item.sku||item.name);
+   say(active,choices.length?'Which variant? '+choices.join(', or ')+'.':'Say the exact product name or SKU, including the variant.');
+   return;
+  }
+  if(!operation){say(active,'Did you sell stock, receive stock, or want to set the total?');return;}
+  if(amount===undefined||!Number.isSafeInteger(amount)||amount<0||(operation!=='set'&&amount===0)){say(active,'Say how many units.');return;}
+  if(operation!=='set'&&product.quantity===null){
+   command.current={productId:product.id};say(active,'Current stock is unknown. Say set stock to, then the total on hand.');return;
+  }
+  const next=operation==='set'?amount:product.quantity!+(operation==='sold'?-amount:amount);
+  if(next<0||next>100000000||next===product.quantity){
+   command.current={productId:product.id};say(active,'Say a different quantity within the current stock limits.');return;
+  }
+  const change={product,next,id:crypto.randomUUID()};
+  proposal.current=change;setDraft(change);
+  const variant=stockVariant(product);
+  say(active,language==='hi-IN'
+   ? `${product.name} ${variant} का स्टॉक ${product.quantity??'अज्ञात'} से ${next} होगा। सेव करने के लिए हाँ कहें, या रद्द करने के लिए नहीं।`
+   : `${product.name} ${variant}. Stock will change from ${product.quantity??'unknown'} to ${next}. Say confirm to save, or cancel.`);
+ }
+
+ async function start(){
+  if(session.current)return;
+  const active:Session={controller:new AbortController()};
+  session.current=active;clearProposal();setPhase('connecting');setMessage('Connecting to Vapi…');
+  active.timer=setTimeout(()=>{if(session.current===active)stop('Vapi took too long to connect. Try again.');},30000);
+  try{
+   const response=await fetch('/api/stock-voice',{
+    method:'POST',headers:{'Content-Type':'application/json'},signal:active.controller.signal,
+    body:JSON.stringify({storeId,language}),
+   });
+   const result=await response.json() as {publicKey?:string;assistant?:ReturnType<typeof stockVoiceAssistant>;error?:string};
+   if(!response.ok||!result.publicKey||!result.assistant)throw Error(result.error||'Could not prepare the Vapi call.');
+   const Client=vapiConstructor(await import('@vapi-ai/web'));
+   if(session.current!==active)return;
+   const sdk=new Client(result.publicKey);
+   active.sdk=sdk;
+   sdk.on('call-start',()=>{if(session.current===active){clearTimeout(active.timer);setPhase('live');setMessage('Listening for a stock update…');}});
+   sdk.on('call-end',()=>{if(session.current===active){session.current=null;clearTimeout(active.timer);sdk.removeAllListeners();clearProposal();setPhase('idle');setMessage(message=>message==='Stock updated.'||message==='स्टॉक अपडेट हो गया।'||message==='Update cancelled.'?message:'Voice session ended.');}});
+   sdk.on('error',error=>{if(session.current===active)stop(voiceErrorMessage(error));});
+   sdk.on('message',event=>{
+    if(session.current!==active||event.type!=='transcript'||event.role!=='user'||event.transcriptType!=='final'||typeof event.transcript!=='string')return;
+    const value=event.transcript.trim();
+    if(value)interpret(active,value.slice(0,400));
+   });
+   // The SDK DTO models Vapi message subscriptions as scalars, while the API takes arrays.
+   const call=await sdk.start(result.assistant as unknown as Parameters<Vapi['start']>[0]);
+   if(session.current!==active)void sdk.stop();
+   else if(!call)stop('Could not connect to Vapi. Try again.');
+  }catch(error){if(session.current===active)stop(error instanceof Error?error.message:'Could not connect to Vapi.');}
  }
 
  if(!products.length)return null;
  return <section className="stock-voice-panel" aria-label="Speak a stock update">
   <div className="stock-voice-heading"><div><h3>Update stock by voice</h3><p className="stock-voice-meta">Try “Sold two units of iPhone 17 Pro.”</p></div>
-   <label>Language<select value={language} onChange={event=>setLanguage(event.target.value)} disabled={listening||busy||!!draft}><option value="en-IN">English (India)</option><option value="hi-IN">Hindi</option></select></label>
+   {configured&&<label>Language<select value={language} onChange={event=>setLanguage(event.target.value)} disabled={phase!=='idle'||busy}><option value="en-IN">English (India)</option><option value="hi-IN">Hindi</option></select></label>}
   </div>
-  <div className="stock-voice-actions">
-   <button type="button" className="primary-btn" onClick={()=>{setMessage('Listening…');listen();}} disabled={listening||busy}><Mic size={17}/>{busy?'Saving…':listening?'Listening…':draft?'Speak confirmation':'Speak update'}</button>
-   {(listening||draft)&&<button type="button" className="secondary-btn" onClick={cancel} disabled={busy}><Square size={14}/>Cancel</button>}
-   {transcript&&!draft&&<p className="stock-transcript">“{transcript}”</p>}
-  </div>
-  {draft&&<div className="voice-confirmation"><strong>{draft.product.name}{stockVariant(draft.product)?' · '+stockVariant(draft.product):''}</strong><span>{draft.product.quantity??'Unknown'} → {draft.next} units</span><button type="button" className="secondary-btn" onClick={()=>void save()} disabled={busy}><Check size={16}/>Confirm</button></div>}
+  {configured===false?<p role="status">Vapi keys are not set. Voice stock updates are unavailable.</p>:
+   <div className="stock-voice-actions">
+    {phase==='idle'?<button type="button" className="primary-btn" onClick={()=>void start()} disabled={busy}><Mic size={17}/>Speak update</button>:
+     <button type="button" className="secondary-btn" onClick={()=>stop('Voice session ended.')} disabled={busy}><Square size={14}/>End voice session</button>}
+    {transcript&&!draft&&<p className="stock-transcript">“{transcript}”</p>}
+   </div>}
+  {draft&&<div className="voice-confirmation"><strong>{draft.product.name}{stockVariant(draft.product)?' · '+stockVariant(draft.product):''}</strong><span>{draft.product.quantity??'Unknown'} → {draft.next} units</span></div>}
   {message&&<p className="stock-voice-feedback" role="status">{message}</p>}
  </section>;
 }

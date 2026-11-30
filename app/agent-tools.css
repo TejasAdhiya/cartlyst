@@ -54,3 +54,12 @@
 .agent-dock-message p{animation:agent-copy .52s .12s ease-out both}
 @keyframes agent-copy{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.agent-dock-message p{animation:none}}
+.retail-theme .agent-nav-label{margin-top:1.25rem}
+.retail-theme .agent-nav-item{border:1px solid #516638;background:#1c2c19;color:#dcf9b9}
+.retail-theme .agent-nav-item svg{color:#d3ff67}
+.agent-store-choice{display:grid;gap:.35rem;color:#c9dbbd;font-size:.85rem}
+.agent-store-choice select{max-width:100%;padding:.65rem;border-radius:8px;border:1px solid #536540;background:#152118;color:#eff5e9}
+.retail-theme .agent-delete-trigger{color:#ffc0bf}
+.agent-delete-dialog[data-slot=alert-dialog-content]{background:#152118;border-color:#536540;color:#edf5e8}
+.agent-delete-dialog [data-slot=alert-dialog-description]{color:#bfceb8}
+.agent-delete-dialog [role=alert]{color:#ffc0bf;font-size:.9rem}

@@ -22,7 +22,7 @@ export async function GET(request:Request){
   for(const term of terms){where.push('('+searchable.map(column=>`instr(lower(COALESCE(${column},'')), lower(?)) > 0`).join(' OR ')+')');for(let i=0;i<searchable.length;i++)bindings.push(term);}
   bindings.push(limit+1);
   const result=await database().prepare(`SELECT p.id,p.name,p.category,p.brand,p.price,p.offer,p.quantity,s.name AS store_name,s.retailer,s.city,s.id AS store_id,a.id AS agent_id
-   FROM products p INNER JOIN stores s ON s.id=p.store_id LEFT JOIN web_store_agents a ON a.store_id=s.id
+   FROM products p INNER JOIN stores s ON s.id=p.store_id LEFT JOIN web_store_agents a ON a.store_id=s.id AND a.status!='deleting'
    WHERE ${where.join(' AND ')}
    ORDER BY CASE WHEN p.quantity>0 THEN 0 WHEN p.quantity IS NULL THEN 1 ELSE 2 END, s.city COLLATE NOCASE, s.name COLLATE NOCASE, p.name COLLATE NOCASE
    LIMIT ?`).bind(...bindings).all<{
