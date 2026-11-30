@@ -4,6 +4,13 @@ const agents=db.prepare('SELECT * FROM web_store_agents').all();assert.equal(age
 db.exec("INSERT INTO web_call_presence VALUES('p1','session-one','a','2026-10-27T12:00:00Z');INSERT INTO web_call_presence VALUES('p2','session-two','b','2026-10-27T12:00:00Z');INSERT INTO web_call_invites VALUES('i1','p1','a','ringing','2026-10-27T12:00:00Z','2026-10-27T12:00:30Z')");
 const claim=db.prepare("UPDATE web_call_invites SET status='accepted' WHERE id=? AND store_id=? AND status='ringing' AND expires_at>? AND presence_id IN(SELECT id FROM web_call_presence WHERE session_hash=?)");
 assert.equal(claim.run('i1','a','2026-10-27T12:00:10Z','session-two').changes,0);assert.equal(claim.run('i1','b','2026-10-27T12:00:10Z','session-one').changes,0);assert.equal(claim.run('i1','a','2026-10-27T12:00:31Z','session-one').changes,0);assert.equal(claim.run('i1','a','2026-10-27T12:00:10Z','session-one').changes,1);assert.equal(claim.run('i1','a','2026-10-27T12:00:11Z','session-one').changes,0);
-const route=fs.readFileSync('app/api/web-call/route.ts','utf8');const sql=route.match(/`(INSERT INTO web_call_attempts[\s\S]+?)`/)[1];const stmt=db.prepare(sql);for(let i=0;i<4;i++)assert.equal(stmt.run('call'+i,'a','session-one','2026-10-27T12:00:00Z','session-one','2026-10-27T11:00:00Z','2026-10-27T00:00:00Z').changes,1);assert.equal(stmt.run('call4','a','session-one','2026-10-27T12:00:00Z','session-one','2026-10-27T11:00:00Z','2026-10-27T00:00:00Z').changes,0);
+const route=fs.readFileSync('app/api/web-call/route.ts','utf8');
+const sql=route.match(/`(INSERT INTO web_call_attempts[\s\S]+?)`/)[1];
+const reserve=db.prepare(sql);
+const attempt=(id,session)=>reserve.run(id,'a',session,'2026-10-27T12:00:00Z',session,'2026-10-27T11:00:00Z','2026-10-27T00:00:00Z').changes;
+for(let i=0;i<20;i++)assert.equal(attempt('call'+i,'session-one'),1);
+assert.equal(attempt('blocked-session','session-one'),0);
+for(let i=20;i<120;i++)assert.equal(attempt('call'+i,'session-'+i),1);
+assert.equal(attempt('blocked-global','new-session'),0);
 assert.equal(fs.readFileSync('app/api/store-callback/route.ts','utf8').includes('fetch('),false);
 db.close();console.log('Browser agent IDs, invitation recipient/store isolation, expiry, one-time acceptance, rate limits and retired telephone endpoint passed.');

@@ -12,8 +12,8 @@ export async function POST(req:Request){const session=cookie(req,'cl_web_voice')
  const {store,products}=await storeVoiceContext(body.storeId);const sessionHash=await hash(session);const now=new Date();
  if(body.invitationId){const claimed=await database().prepare("UPDATE web_call_invites SET status='accepted' WHERE id=? AND store_id=? AND status='ringing' AND expires_at>? AND presence_id IN(SELECT id FROM web_call_presence WHERE session_hash=?)").bind(body.invitationId,body.storeId,now.toISOString(),sessionHash).run();if(!claimed.meta.changes)return Response.json({error:'This incoming call expired or was already answered.'},{status:409,headers});}
  const reserved=await database().prepare(`INSERT INTO web_call_attempts(id,store_id,session_hash,created_at) SELECT ?,?,?,? WHERE
- (SELECT COUNT(*) FROM web_call_attempts WHERE session_hash=? AND created_at>?)<4 AND
- (SELECT COUNT(*) FROM web_call_attempts WHERE created_at>?)<60`).bind(crypto.randomUUID(),body.storeId,sessionHash,now.toISOString(),sessionHash,new Date(now.getTime()-3600000).toISOString(),new Date(now.getTime()-86400000).toISOString()).run();
+ (SELECT COUNT(*) FROM web_call_attempts WHERE session_hash=? AND created_at>?)<20 AND
+ (SELECT COUNT(*) FROM web_call_attempts WHERE created_at>?)<120`).bind(crypto.randomUUID(),body.storeId,sessionHash,now.toISOString(),sessionHash,new Date(now.getTime()-3600000).toISOString(),new Date(now.getTime()-86400000).toISOString()).run();
  if(!reserved.meta.changes)return Response.json({error:'Voice call limit reached. Please try again later.'},{status:429,headers});
  if(!agent.assistant_id||agent.status!=='ready'||agent.credential_hash!==await hash(keys.privateKey))agent=await syncWebAgent(body.storeId);
  const conversationId=crypto.randomUUID();
