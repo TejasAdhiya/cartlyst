@@ -27,12 +27,32 @@ export default function Dashboard(){
  const [prototype,setPrototype]=useState(false);const selectedId=useRef<string|null>(null);useEffect(()=>{selectedId.current=selected?.id||null;},[selected?.id]);
  const adminMode=mode==='admin';
  const [agentStoreId,setAgentStoreId]=useState('');
+ const [demoAvailable,setDemoAvailable]=useState(false),[openingDemo,setOpeningDemo]=useState(false);
+ useEffect(()=>{
+  const controller=new AbortController();
+  void fetch('/api/demo-store',{signal:controller.signal})
+   .then(async response=>{const data=await response.json() as {available?:boolean};setDemoAvailable(response.ok&&data.available===true);})
+   .catch(()=>{});
+  return()=>controller.abort();
+ },[]);
  const agentStores=stores.filter(store=>store.can_manage);
  const agentStore=agentStores.find(store=>store.id===agentStoreId)||agentStores[0];
  async function refresh(){setLoading(true);setLoadError('');try{const d=await api('/api/stores');setStores(d.stores);setPrototype(!!d.localPrototype);setSelected(s=>s?d.stores.find((x:Store)=>x.id===s.id)||null:null);}catch(e){setLoadError((e as Error).message);}finally{setLoading(false);}}
  useEffect(()=>{let active=true;const timer=window.setTimeout(()=>{api('/api/admin').then(d=>{if(active)setAuthenticated(d.authenticated);}).catch(()=>{});void refresh();},0);return()=>{active=false;window.clearTimeout(timer);};},[]);
  async function choose(store:Store){selectedId.current=store.id;setSelected(store);setSection(!adminMode&&store.can_manage&&!store.product_count?'upload':'inventory');setProducts([]);setHistory([]);setUpdates([]);setDataLoading(true);setQuery('');setCategory('All');try{const d=await api('/api/inventory?store='+store.id);if(selectedId.current===store.id){setProducts(d.products);setHistory(d.imports);setUpdates(d.updates);}}catch(e){toast.error((e as Error).message);}finally{setDataLoading(false);}}
  async function reloadInventory(){const id=selectedId.current;if(!id)return;const [data,network]=await Promise.all([api('/api/inventory?store='+id),api('/api/stores')]);if(selectedId.current!==id)return;setProducts(data.products);setHistory(data.imports);setUpdates(data.updates);setStores(network.stores);setSelected(s=>s?.id===id?network.stores.find(t=>t.id===id)||s:s);}
+ async function openDemo(){
+  setOpeningDemo(true);
+  try{
+   const {id}=await api('/api/demo-store',{method:'POST'});
+   const {stores}=await api('/api/stores');
+   setStores(stores);
+   const practice=stores.find(store=>store.id===id&&store.can_manage);
+   if(!practice)throw Error('Could not open the practice store.');
+   await choose(practice);
+  }catch(error){toast.error((error as Error).message);}
+  finally{setOpeningDemo(false);}
+ }
  function changeMode(next:string){if(next==='admin'&&!authenticated){setLoginOpen(true);return;}setMode(next);setSelected(null);setSection('overview');setQuery('');refresh();}
  async function doLogin(e:React.FormEvent){e.preventDefault();setBusy(true);setLoginError('');try{await api('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password})});setAuthenticated(true);setMode('admin');setSection('overview');setSelected(null);setUsername('');setPassword('');setLoginOpen(false);await refresh();}catch(e){setLoginError((e as Error).message);}finally{setBusy(false);}}
  async function logout(){try{await api('/api/admin',{method:'DELETE'});setAuthenticated(false);setMode('retailer');setSelected(null);setSection('overview');await refresh();}catch(e){toast.error((e as Error).message);}}
@@ -58,7 +78,7 @@ export default function Dashboard(){
  <StoreAgentSettings key={agentStore.id} storeId={agentStore.id} storeName={agentStore.name}/>:
  <section className="panel empty-state"><AudioLines size={30}/><h2>Add a store to create an agent</h2><button className="primary-btn" onClick={()=>setRegister(true)}><Plus size={18}/>Add a store</button></section>}
  </div>:<><div className="page-heading"><div><div className="eyebrow">{adminMode?'NETWORK OVERVIEW':'YOUR RETAIL WORKSPACE'}</div><h1>{selected?selected.name:adminMode?'All stores':'My stores'}</h1><p>{selected?selected.retailer+' · '+selected.city:adminMode?'Track registered retailers and explore their latest inventory.':''}</p></div>{!adminMode&&<button className="primary-btn" onClick={()=>setRegister(true)}><Plus size={18}/>Add a store</button>}</div>
- {!selected?<><div className="stats-grid"><Stat icon={Building2} label={adminMode?'Registered stores':'Your stores'} value={scope.length} note="Across your retail network"/><Stat icon={Package} label="Listed products" value={totals.products} note="In the latest inventories"/><Stat icon={Boxes} label="Units in stock" value={totals.units} note="Reported quantities only"/><Stat icon={FileSpreadsheet} label="Low-stock products" value={totals.low} note="5 units or fewer" amber/></div>
+ {!selected?<>{!adminMode&&demoAvailable&&<section className="panel"><div className="panel-heading"><div><h2>Try the retailer demo</h2><p>Test voice stock updates in your own copy of the Andheri inventory.</p></div><button type="button" className="primary-btn" disabled={openingDemo} onClick={()=>void openDemo()}><AudioLines size={17}/>{openingDemo?'Opening…':'Open practice store'}</button></div></section>}<div className="stats-grid"><Stat icon={Building2} label={adminMode?'Registered stores':'Your stores'} value={scope.length} note="Across your retail network"/><Stat icon={Package} label="Listed products" value={totals.products} note="In the latest inventories"/><Stat icon={Boxes} label="Units in stock" value={totals.units} note="Reported quantities only"/><Stat icon={FileSpreadsheet} label="Low-stock products" value={totals.low} note="5 units or fewer" amber/></div>
  <div className="overview-grid store-overview"><section className="panel stores-panel"><div className="panel-heading"><div><h2>{adminMode?'Retailer directory':'Store directory'} <span className="count-pill">{scope.length}</span></h2><p>{adminMode?'Every store registered on Cartlyst':'Select a store to manage its inventory'}</p></div></div><div className="directory-toolbar"><div className="search-field"><Search size={18}/><input aria-label="Search stores" placeholder="Search by store, retailer or city…" value={query} onChange={e=>setQuery(e.target.value)}/></div><span className="toolbar-caption">{visibleStores.length} stores</span></div>
  {loadError?<div className="empty-state"><p role="alert">{loadError}</p><button className="secondary-btn" onClick={refresh}>Try again</button></div>:loading?<div className="empty-state"><p>Loading stores…</p></div>:visibleStores.length===0?<div className="empty-state"><span className="empty-icon"><StoreIcon size={29}/></span><h3>{query?'No matching stores':'Your first store starts here'}</h3><p>{query?'Try a different store name or city.':adminMode?'Registered stores will appear here with their latest inventory.':'Add your store, then upload a spreadsheet to build your catalog.'}</p>{!query&&!adminMode&&<button className="primary-btn" onClick={()=>setRegister(true)}><Plus size={17}/>Add your first store</button>}</div>:<Table><TableHeader><TableRow><TableHead>Store</TableHead><TableHead>Products</TableHead><TableHead>Inventory</TableHead><TableHead>Updated</TableHead><TableHead><span className="sr-only">View store</span></TableHead></TableRow></TableHeader><TableBody>{visibleStores.map(s=><TableRow key={s.id} className="store-row"><TableCell><button className="store-name" onClick={()=>choose(s)}><span className="store-monogram">{s.retailer.slice(0,2).toUpperCase()}</span><span><strong>{s.name}</strong><small>{s.retailer} · {s.city}</small></span></button></TableCell><TableCell>{s.product_count.toLocaleString('en-IN')}</TableCell><TableCell><span className={'badge '+(s.product_count?'green':'neutral')}>{s.product_count?'Uploaded':'Awaiting upload'}</span></TableCell><TableCell className="muted">{date(s.updated_at)}</TableCell><TableCell><button className="text-btn store-edit-button" onClick={()=>choose(s)} aria-label={(s.can_manage?'Edit ':'View ')+s.name}>{s.can_manage?'Edit store':'View store'} <ChevronRight size={16}/></button></TableCell></TableRow>)}</TableBody></Table>}</section>
  </div></>:<>

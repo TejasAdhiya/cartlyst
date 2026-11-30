@@ -34,6 +34,8 @@ export async function POST(request: Request) {
   try {
     sameOrigin(request);
     const data = await request.json() as Record<string, unknown>;
+    const demo = data.demo === true;
+    if (demo && !await admin(request)) return Response.json({error:'Admin access required.'},{status:403});
     for (const field of ['name', 'retailer', 'city', 'address']) {
       if (typeof data?.[field] !== 'string' || !data[field].trim() || data[field].length > 300) throw new Error('Please fill in all store details.');
     }
@@ -42,13 +44,13 @@ export async function POST(request: Request) {
     const city = data.city as string;
     const address = data.address as string;
     const token = cookie(request, 'cl_retailer') || crypto.randomUUID() + crypto.randomUUID();
-    const id = crypto.randomUUID();
+    const id = demo ? '04449409-c072-450e-afc4-d9e6b28c2d9b' : crypto.randomUUID();
     const now = new Date().toISOString();
     const agentId = crypto.randomUUID();
     await database().batch([database().prepare(`INSERT INTO stores (id,name,retailer,city,address,phone,owner_hash,owner_identity,created_at,updated_at)
-      VALUES (?,?,?,?,?,?,?,?,?,?)`).bind(id, name.trim(), retailer.trim(), city.trim(), address.trim(),'',await hash(token), ownerIdentity(request), now, now),database().prepare('INSERT INTO web_store_agents(id,store_id,updated_at) VALUES(?,?,?)').bind(agentId,id,now)]);
+      VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING`).bind(id, name.trim(), retailer.trim(), city.trim(), address.trim(),'',demo?'':await hash(token), demo?'cartlyst:demo':ownerIdentity(request), now, now),database().prepare('INSERT INTO web_store_agents(id,store_id,updated_at) VALUES(?,?,?) ON CONFLICT(store_id) DO NOTHING').bind(agentId,id,now)]);
     let agentStatus='draft';try{agentStatus=(await syncWebAgent(id)).status;}catch{/* Preserve the store and its agent identity if Vapi setup needs a retry. */}
-    return Response.json({ id,agentId,agentStatus }, { headers: { 'Set-Cookie': secureCookie(request, 'cl_retailer', token, 31536000) } });
+    return Response.json({ id,agentId,agentStatus }, { headers: demo?{}:{ 'Set-Cookie': secureCookie(request, 'cl_retailer', token, 31536000) } });
   } catch (error) {
     return failure(error);
   }

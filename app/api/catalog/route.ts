@@ -12,7 +12,7 @@ export async function GET(request:Request){
   if(query.length>100||city.length>80)return Response.json({error:'Keep searches under 100 characters and locations under 80.'},{status:400});
   if(category!=='All'&&!categories.includes(category))return Response.json({error:'Choose a valid product category.'},{status:400});
 
-  const where=['TRIM(p.name) != \'\''];
+  const where=['TRIM(p.name) != \'\'',"COALESCE(s.owner_identity,'')!='cartlyst:practice'"];
   const bindings:unknown[]=[];
   if(category!=='All'){where.push('p.category = ?');bindings.push(category);}
   if(city){where.push('instr(lower(s.city), lower(?)) > 0');bindings.push(city);}
