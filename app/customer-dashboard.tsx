@@ -25,8 +25,8 @@ type ProductResult = {
   city: string;
 };
 
-type CatalogResponse = { products: ProductResult[]; limit: number; hasMore: boolean; error?: string };
-type SearchResult = { key: string; products: ProductResult[]; hasMore: boolean; error?: string };
+type CatalogResponse = { products: ProductResult[]; limit: number; hasMore: boolean; webCallsEnabled?: boolean; error?: string };
+type SearchResult = { key: string; products: ProductResult[]; hasMore: boolean; webCallsEnabled?: boolean; error?: string };
 
 const money = (value: number | null) => value === null
   ? 'Price on request'
@@ -69,7 +69,7 @@ export default function CustomerDashboard() {
         return data;
       })
       .then(data => {
-        if (!controller.signal.aborted) setResult({ key: requestKey, products: data.products, hasMore: data.hasMore });
+        if (!controller.signal.aborted) setResult({ key: requestKey, products: data.products, hasMore: data.hasMore, webCallsEnabled: data.webCallsEnabled });
       })
       .catch(caught => {
         if (!controller.signal.aborted) {
@@ -123,7 +123,7 @@ export default function CustomerDashboard() {
               <div className="customer-product-content"><div className="customer-product-store"><Store size={13} /><span>{product.store}</span><i>·</i><span>{product.retailer}</span></div><h3>{product.name}</h3>{product.brand && <span className="customer-brand-line">{product.brand}</span>}<div className="customer-product-price">{money(product.price)}</div>{product.offer && <p className="customer-offer">{product.offer}</p>}
                 <div className="customer-product-footer"><span className={'customer-stock ' + product.availability}><i />{availabilityLabel(product.availability)}</span><span className="customer-city"><MapPin size={13} />{product.city}</span></div>
               </div>
-            <StoreVoiceButton storeId={product.store_id} storeName={product.store}/></article>)}</div>}
+            <StoreVoiceButton storeId={product.store_id} storeName={product.store} enabled={!!result?.webCallsEnabled}/></article>)}</div>}
       {hasMore && <p className="customer-result-note">Showing the first {products.length} matches. Add a product name or city to narrow your search.</p>}
       <p className="customer-data-note">Listings reflect information retailers have uploaded. Stock and offers can change; confirm with the store before travelling.</p>
     </section>

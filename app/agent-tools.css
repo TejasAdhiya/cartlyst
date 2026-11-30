@@ -51,3 +51,6 @@
 .stock-history li>span{white-space:nowrap;color:#d9fa92}
 @media(max-width:600px){.agent-settings-v2 .agent-profile-form{grid-template-columns:1fr}.agent-profile-preview{min-height:104px}.agent-profile-preview .agent-face{width:3rem}.agent-dock{top:auto;bottom:calc(16px + env(safe-area-inset-bottom));right:12px}.agent-dock>button{grid-row:2}.retail-theme .view-tabs{flex-wrap:wrap;height:auto}.stock-history li{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.agent-dock-arriving>button,.agent-dock-message,.stock-curve span{animation:none}}
+.agent-dock-message p{animation:agent-copy .52s .12s ease-out both}
+@keyframes agent-copy{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.agent-dock-message p{animation:none}}

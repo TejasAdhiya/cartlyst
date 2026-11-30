@@ -39,8 +39,8 @@ export function parseStockCommand(value: string, products: StockProduct[], previ
   const token = '(\\d+|' + Object.keys(numbers).join('|') + ')';
   const unitHits = [...text.matchAll(new RegExp('(?:^| )'+token+' (?:pieces?|units?|items?|पीस|यूनिट)(?= |$)','gu'))];
   const plain = text.match(new RegExp('^(?:(?:sold|sell|add|received|remove|set)(?: the stock to| stock to)? )?'+token+'$','u'));
-  const to = operations.length === 1 && operations[0] === 'set' ? text.match(new RegExp('(?:^| )to '+token+'$','u')) : null;
-  const leading = operations.length===1 ? text.match(new RegExp('(?:^| )(?:sold|sell|add|received|remove|subtract|set) '+token+' (?:of |for )','u')) : null;
+  const to = operations.length === 1 && operations[0] === 'set' ? text.match(new RegExp('(?:^| )(?:to|at) '+token+'$','u')) : null;
+  const leading = operations.length===1 ? text.match(new RegExp('(?:^| )(?:sold|sell|add|received|remove|subtract|set) '+token+' (?!inch(?:es)? |gb |tb |cm |mm )','u')) : null;
   const amount = unitHits.length===1 ? unitHits[0][1] : unitHits.length===0 ? (plain || to || leading)?.[1] : undefined;
   const expressedColor=Object.values(skuColors).find(color=>contains(text,color));
  const matches = products.flatMap(product => {

@@ -20,6 +20,8 @@ assert.equal(parseStockCommand('sold two units of iPhone 17 Pro Max',products).p
 assert.equal(parseStockCommand('please set stock for iPhone 17 to 4',products).amount,4);
 assert.equal(parseStockCommand('दो पीस iPhone 17 बेच दिए',products).amount,2);
 assert.equal(parseStockCommand('received 6 units of APL IP17P 256 SLV',products).productId,'silver');
+assert.equal(parseStockCommand('sold two iPhone 17',products).amount,2);
+assert.equal(parseStockCommand('sold 14 inch laptop',products).amount,undefined);
 assert.equal(stockReply('yes, confirm'), 'confirm');
 assert.equal(stockReply('no, cancel'), 'cancel');
 assert.notEqual(stockReply('do not confirm'), 'confirm');

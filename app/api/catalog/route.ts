@@ -1,3 +1,4 @@
+import {voiceKeys} from '@/lib/web-store-agent';
 import {database,failure} from '@/lib/server';
 import {categories} from '@/lib/inventory';
 
@@ -33,6 +34,7 @@ export async function GET(request:Request){
    availability:product.quantity===null?'unknown':product.quantity===0?'out-of-stock':product.quantity<=5?'low-stock':'in-stock',
    store_id:product.store_id,agent_id:product.agent_id,store:product.store_name,retailer:product.retailer,city:product.city,
   }));
-  return Response.json({products,limit,hasMore},{headers:{'Cache-Control':'no-store'}});
+ const keys=voiceKeys();
+  return Response.json({products,limit,hasMore,webCallsEnabled:!!keys.privateKey&&!!keys.publicKey},{headers:{'Cache-Control':'no-store'}});
  }catch(error){return failure(error);}
 }
