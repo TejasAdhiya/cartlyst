@@ -24,5 +24,23 @@ assert.equal(parseStockCommand('sold two iPhone 17',products).amount,2);
 assert.equal(parseStockCommand('sold 14 inch laptop',products).amount,undefined);
 assert.equal(stockReply('yes, confirm'), 'confirm');
 assert.equal(stockReply('no, cancel'), 'cancel');
+const request=parseStockCommand('Can you please update, uh, 2 iPhone 17 Pro Dago Telen?',products);
+const silver=parseStockCommand('Silver 2 56 GB.',products,request);
+assert.equal(silver.amount,2);
+assert.equal(silver.productId,'silver');
+for(const reply of ['Receive','received.','Stock came in','stock received','रिसीव']){
+  const delivery=parseStockCommand(reply,products,silver);
+  assert.deepEqual([delivery.operation,delivery.productId,delivery.amount],['received','silver',2]);
+}
+for(const unclear of ['see','sent','recibe','two for a sale or three for the total']){
+  assert.equal(parseStockCommand(unclear,products,silver,true).operation,undefined);
+}
+assert.equal(parseStockCommand('one',products,silver).operation,undefined);
+assert.equal(parseStockCommand('one',products,silver).amount,2);
+for(const [reply,operation] of [['one','received'],['option 2','sold'],['three','set']]){
+  const choice=parseStockCommand(reply,products,silver,true);
+  assert.deepEqual([choice.operation,choice.amount],[operation,2]);
+}
+assert.equal(parseStockCommand('did not receive',products,silver).operation,undefined);
 assert.notEqual(stockReply('do not confirm'), 'confirm');
 console.log('Voice stock parsing covers variant ambiguity, spoken clarification, quantities and confirmation.');

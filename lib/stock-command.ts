@@ -29,19 +29,34 @@ export function stockReply(value: string) {
   if (/^(no|cancel|stop|no cancel|cancel it|do not confirm|don t confirm|नहीं|रद्द करो)$/.test(spoken)) return 'cancel';
 }
 
-export function parseStockCommand(value: string, products: StockProduct[], previous: StockCommand = {}): StockCommand {
+export function parseStockCommand(value: string, products: StockProduct[], previous: StockCommand = {}, numberedChoices = false): StockCommand {
   const text = normalize(value);
-  if(/\b(?:don t|do not|never)\b/.test(text))return {};
+  if(/\b(?:not|never|don t|didn t|haven t)\b|नहीं/.test(text))return {};
+  if(previous.productId && !previous.operation){
+    const choice = text.match(/^(?:option |number )?(one|1|एक|two|2|दो|three|3|तीन)$/u);
+    if(choice && numberedChoices){
+      const options:StockOperation[]=['received','sold','set'];
+      return {...previous,operation:options[(numbers[choice[1]]??Number(choice[1]))-1]};
+    }
+    if(choice && previous.amount!==undefined)return previous;
+  }
  const operations: StockOperation[] = [];
-  if (/\b(sold|sell|remove|subtract|decrease|deduct)\b|बेच|बिक|घटा/.test(text)) operations.push('sold');
-  if (/\b(received|add|restock|increase|aaye)\b|आए|आये|जोड़|बढ़ा/.test(text)) operations.push('received');
-  if (/\bset\b|\b(?:update|change)\b.*\bto\b|कर दो|बचा/.test(text)) operations.push('set');
+  if (/\b(sold|sell|selling|remove|subtract|decrease|deduct|stock out|went out)\b|^(?:a )?sale$|बेच|बिक|घटा/.test(text)) operations.push('sold');
+  if (/\b(receive|received|receiving|arrived|came in|stock in|add|added|restock|restocked|increase|aaye)\b|^(?:a )?delivery$|आए|आये|आया|जोड़|बढ़ा|रिसीव/.test(text)) operations.push('received');
+  if (/\bset\b|\b(?:update|change)\b.*\bto\b|^(?:the |new )?total(?: stock)?$|बचा|कुल/.test(text) || (!operations.length && text.includes('कर दो'))) operations.push('set');
   const token = '(\\d+|' + Object.keys(numbers).join('|') + ')';
   const unitHits = [...text.matchAll(new RegExp('(?:^| )'+token+' (?:pieces?|units?|items?|पीस|यूनिट)(?= |$)','gu'))];
-  const plain = text.match(new RegExp('^(?:(?:sold|sell|add|received|remove|set)(?: the stock to| stock to)? )?'+token+'$','u'));
+  const plain = text.match(new RegExp('^(?:(?:sold|sell|add|receive|received|remove|set)(?: the stock to| stock to)? )?'+token+'$','u'));
   const to = operations.length === 1 && operations[0] === 'set' ? text.match(new RegExp('(?:^| )(?:to|at) '+token+'$','u')) : null;
   const leading = operations.length===1 ? text.match(new RegExp('(?:^| )(?:sold|sell|add|received|remove|subtract|set) '+token+' (?!inch(?:es)? |gb |tb |cm |mm )','u')) : null;
-  const amount = unitHits.length===1 ? unitHits[0][1] : unitHits.length===0 ? (plain || to || leading)?.[1] : undefined;
+  // Bind a bare quantity to a catalogue name so model and capacity digits stay out of the count.
+  const beforeProduct = text.match(new RegExp('(?:^| )(?:update|add|receive|received|sold|sell|restock)(?: (?:uh|um))? '+token+' (.+)$','u'));
+  const productCount = beforeProduct && products.some(product=>{
+    const name=normalize(product.name),brand=normalize(product.brand||'');
+    const alias=brand&&name.startsWith(brand+' ')?name.slice(brand.length+1):name;
+    return [name,alias].some(label=>label && (beforeProduct[2]+' ').startsWith(label+' '));
+  }) ? beforeProduct[1] : undefined;
+  const amount = unitHits.length===1 ? unitHits[0][1] : unitHits.length===0 ? (plain || to || leading)?.[1] ?? productCount : undefined;
   const expressedColor=Object.values(skuColors).find(color=>contains(text,color));
  const matches = products.flatMap(product => {
     const name = normalize(product.name), brand = normalize(product.brand || '');

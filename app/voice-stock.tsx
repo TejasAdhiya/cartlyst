@@ -11,7 +11,7 @@ import type {SavedProduct} from './product-catalog';
 
 export type StockUpdate = {id:string;name:string;before:number|null;after:number;at:string};
 type Proposal = {product:SavedProduct;next:number;id:string};
-type Session = {controller:AbortController;sdk?:Vapi;closing?:boolean;timer?:ReturnType<typeof setTimeout>};
+type Session = {controller:AbortController;sdk?:Vapi;closing?:boolean;operationPrompts:number;timer?:ReturnType<typeof setTimeout>};
 type Phase = 'idle'|'connecting'|'live';
 
 function stopSession(session:Session){
@@ -55,7 +55,7 @@ export default function VoiceStock({storeId,products,onSaved,onConflict}:{
  function say(active:Session,text:string,end=false){
   if(end)active.closing=true;
   setMessage(text);
-  active.sdk?.say(text,end,false,true);
+  active.sdk?.say(text.replace(/\bGB\b/g,'gigabytes'),end,!end,true);
  }
 
  async function save(active:Session){
@@ -93,17 +93,30 @@ export default function VoiceStock({storeId,products,onSaved,onConflict}:{
    return;
   }
   setTranscript(value);
-  const parsed=parseStockCommand(value,current.current.products,command.current);
+  const parsed=parseStockCommand(value,current.current.products,command.current,active.operationPrompts>=2);
   command.current=parsed;
   const product=current.current.products.find(item=>item.id===parsed.productId);
   const {amount,operation}=parsed;
   if(!product){
+   active.operationPrompts=0;
    const variants=current.current.products.filter(item=>parsed.candidateIds?.includes(item.id)).slice(0,4);
    const choices=variants.map(item=>stockVariant(item)||item.sku||item.name);
    say(active,choices.length?'Which variant? '+choices.join(', or ')+'.':'Say the exact product name or SKU, including the variant.');
    return;
   }
-  if(!operation){say(active,'Did you sell stock, receive stock, or want to set the total?');return;}
+  if(!operation){
+   active.operationPrompts++;
+   const hindi=language==='hi-IN';
+   if(active.operationPrompts===1){
+    say(active,hindi?'माल आया है, बिका है, या आप कुल स्टॉक बता रहे हैं?':'Did stock come in, go out, or are you giving the total on hand?');
+   }else{
+    const options=hindi?'माल आया तो एक कहें, बिका तो दो, और कुल स्टॉक के लिए तीन।':'Say one for a delivery, two for a sale, or three for the total.';
+    if(active.operationPrompts===2 || /repeat|again|दोहरा/i.test(value))say(active,options);
+    else setMessage(options);
+   }
+   return;
+  }
+  active.operationPrompts=0;
   if(amount===undefined||!Number.isSafeInteger(amount)||amount<0||(operation!=='set'&&amount===0)){say(active,'Say how many units.');return;}
   if(operation!=='set'&&product.quantity===null){
    command.current={productId:product.id};say(active,'Current stock is unknown. Say set stock to, then the total on hand.');return;
@@ -122,7 +135,7 @@ export default function VoiceStock({storeId,products,onSaved,onConflict}:{
 
  async function start(){
   if(session.current)return;
-  const active:Session={controller:new AbortController()};
+  const active:Session={controller:new AbortController(),operationPrompts:0};
   session.current=active;clearProposal();setPhase('connecting');setMessage('Connecting to Vapi…');
   active.timer=setTimeout(()=>{if(session.current===active)stop('Vapi took too long to connect. Try again.');},30000);
   try{
@@ -140,9 +153,11 @@ export default function VoiceStock({storeId,products,onSaved,onConflict}:{
    sdk.on('call-end',()=>{if(session.current===active){session.current=null;clearTimeout(active.timer);sdk.removeAllListeners();clearProposal();setPhase('idle');setMessage(message=>message==='Stock updated.'||message==='स्टॉक अपडेट हो गया।'||message==='Update cancelled.'?message:'Voice session ended.');}});
    sdk.on('error',error=>{if(session.current===active)stop(voiceErrorMessage(error));});
    sdk.on('message',event=>{
-    if(session.current!==active||event.type!=='transcript'||event.role!=='user'||event.transcriptType!=='final'||typeof event.transcript!=='string')return;
+    if(session.current!==active||active.closing||event.type!=='transcript'||event.role!=='user'||typeof event.transcript!=='string')return;
     const value=event.transcript.trim();
-    if(value)interpret(active,value.slice(0,400));
+    if(!value)return;
+    setTranscript(value.slice(0,400));
+    if(event.transcriptType==='final')interpret(active,value.slice(0,400));
    });
    // The SDK DTO models Vapi message subscriptions as scalars, while the API takes arrays.
    const call=await sdk.start(result.assistant as unknown as Parameters<Vapi['start']>[0]);
@@ -160,7 +175,7 @@ export default function VoiceStock({storeId,products,onSaved,onConflict}:{
    <div className="stock-voice-actions">
     {phase==='idle'?<button type="button" className="primary-btn" onClick={()=>void start()} disabled={busy}><Mic size={17}/>Speak update</button>:
      <button type="button" className="secondary-btn" onClick={()=>stop('Voice session ended.')} disabled={busy}><Square size={14}/>End voice session</button>}
-    {transcript&&!draft&&<p className="stock-transcript">“{transcript}”</p>}
+    {transcript&&<p className="stock-transcript">Heard “{transcript}”</p>}
    </div>}
   {draft&&<div className="voice-confirmation"><strong>{draft.product.name}{stockVariant(draft.product)?' · '+stockVariant(draft.product):''}</strong><span>{draft.product.quantity??'Unknown'} → {draft.next} units</span></div>}
   {message&&<p className="stock-voice-feedback" role="status">{message}</p>}
