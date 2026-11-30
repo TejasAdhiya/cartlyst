@@ -9,5 +9,4 @@ COPY . .
 RUN npm test && npm run build && mkdir -p .wrangler/state .sites-runtime && chown -R node:node /app
 USER node
 EXPOSE 5173
-VOLUME ["/app/.wrangler"]
 CMD ["sh", "scripts/container-entrypoint.sh"]
