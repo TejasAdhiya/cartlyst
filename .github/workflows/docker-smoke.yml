@@ -31,9 +31,27 @@ jobs:
           [[ "$html" == *Cartlyst* ]]
           admin=$(curl --fail --silent http://127.0.0.1:5173/api/admin)
           [[ "$admin" == *'"configured":false'* ]]
+      - name: Verify Railway-style startup with a mounted volume
+        run: |
+          image=$(docker compose images -q cartlyst)
+          docker run --detach --name cartlyst-railway-smoke --user 0 \
+            --env HOME=/root --env RAILWAY_ENVIRONMENT_ID=ci \
+            --mount type=volume,source=cartlyst-railway-smoke,target=/app/.wrangler \
+            --publish 127.0.0.1:5174:5173 "$image"
+          for attempt in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:5174/healthz > /dev/null; then break; fi
+            sleep 2
+          done
+          headers=$(curl --fail --silent --dump-header - --output /dev/null http://127.0.0.1:5174/)
+          [[ "${headers,,}" == *'x-robots-tag: noindex'* ]]
       - name: Show container logs
         if: failure()
-        run: docker compose logs
+        run: |
+          docker compose logs
+          docker logs cartlyst-railway-smoke 2>/dev/null || true
       - name: Stop Compose
         if: always()
-        run: docker compose down
+        run: |
+          docker rm --force cartlyst-railway-smoke 2>/dev/null || true
+          docker volume rm cartlyst-railway-smoke 2>/dev/null || true
+          docker compose down
