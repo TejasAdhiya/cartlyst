@@ -1,25 +1,83 @@
 'use client';
-import {useEffect,useState} from 'react';
-import {AudioLines,PhoneIncoming,RefreshCw} from 'lucide-react';
+
+import {useEffect,useRef,useState} from 'react';
+import {AudioLines,PhoneIncoming,Pencil,X} from 'lucide-react';
 import {useBrowserCall} from './browser-call-provider';
-import './store-agent.css';
+import AgentAvatar from './agent-avatar';
 import AgentProfileForm from './agent-profile-form';
-import type {AgentAvatarKind} from '@/lib/agent-profile';
-type AgentState={agent:{id:string;assistant_id:string|null;status:string;synced_at:string;display_name:string;avatar:AgentAvatarKind};configured:boolean;webReady:boolean;productCount:number;knowledgeCount:number;stale:boolean;prompt:string};
-export default function StoreAgentSettings({storeId}:{storeId:string}){
- const [data,setData]=useState<AgentState|null>(null),[visitors,setVisitors]=useState<{id:string;last_seen:string}[]>([]),[error,setError]=useState(''),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[preview,setPreview]=useState(false);
+import {agentProfile,type AgentAvatarKind,type AgentProfile} from '@/lib/agent-profile';
+
+type AgentState={agent:{display_name:string;avatar:AgentAvatarKind};configured:boolean;webReady:boolean};
+type Visitor={id:string;last_seen:string};
+
+export default function StoreAgentSettings({storeId,storeName,visible}:{storeId:string;storeName:string;visible:boolean}){
+ const [data,setData]=useState<AgentState|null>(null),[profile,setProfile]=useState<AgentProfile|null>(null);
+ const [visitors,setVisitors]=useState<Visitor[]>([]),[notice,setNotice]=useState(''),[error,setError]=useState('');
+ const [editing,setEditing]=useState(false),[greeting,setGreeting]=useState(false),[arriving,setArriving]=useState(false);
+ const greetingTimer=useRef<ReturnType<typeof setTimeout>|null>(null),dismissTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  const calls=useBrowserCall();
- async function load(){const response=await fetch('/api/store-agent?store='+storeId,{cache:'no-store'});const result=await response.json() as AgentState&{error?:string};if(!response.ok)throw new Error(result.error);setData(result);}
- useEffect(()=>{let active=true;const check=async()=>{try{const [a,v]=await Promise.all([fetch('/api/store-agent?store='+storeId,{cache:'no-store'}),fetch('/api/web-call-invitations?store='+storeId,{cache:'no-store'})]);const d=await a.json() as AgentState&{error?:string};const online=await v.json() as {visitors?:typeof visitors};if(!a.ok)throw new Error(d.error);if(active){setData(d);setVisitors(online.visitors||[]);}}catch(e){if(active)setError(e instanceof Error?e.message:'Unable to load the agent.');}};void check();const timer=setInterval(check,10000);return()=>{active=false;clearInterval(timer);};},[storeId]);
- async function sync(){setBusy(true);setError('');try{const r=await fetch('/api/store-agent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({storeId})});const d=await r.json() as {error?:string};if(!r.ok)throw new Error(d.error);await load();setNotice('Your browser agent is prepared with this store’s inventory.');}catch(e){setError(e instanceof Error?e.message:'Unable to prepare the agent.');}finally{setBusy(false);}}
- async function ring(presenceId:string){setError('');try{const r=await fetch('/api/web-call-invitations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'ring-customer',storeId,presenceId})});const d=await r.json() as {error?:string};if(!r.ok)throw new Error(d.error);setNotice('Incoming call invitation sent. The customer must accept it in their browser.');}catch(e){setError(e instanceof Error?e.message:'Unable to ring this customer.');}}
- async function test(){try{const r=await fetch('/api/web-call?store='+storeId);const d=await r.json() as {store:{id:string;name:string}};calls.openCall(d.store);}catch{setError('Unable to open this store’s call screen.');}}
- return <section className="agent-settings"><div className="agent-settings-heading"><span className="agent-settings-icon"><AudioLines size={24}/></span><div><span className="mini-label">YOUR STORE’S VOICE</span><h2>A dedicated agent. A real conversation.</h2><p>Customers talk to your store inside Cartlyst, on mobile or desktop.</p></div><span className={'badge '+(data?.agent.status==='ready'?'green':'neutral')}>{data?.stale?'Knowledge changed':data?.agent.status==='ready'?'Agent prepared':'Preparing agent'}</span></div>
- {data&&<div className="agent-settings-body"><div><span className="mini-label">STORE AGENT ID</span><p className="agent-number">{data.agent.id}</p><p className="agent-note">Created automatically for this store. No number, carrier or trunk setup.</p></div><div className="agent-rules"><strong>{data.productCount} products · {data.knowledgeCount} with policy details</strong><p className="agent-note">Each call loads the store’s latest saved products, offers and policies. Missing details stay unknown. Callers can interrupt, mute, or end their session.</p></div></div>}
- {data&&<AgentProfileForm key={storeId} storeId={storeId} name={data.agent.display_name} kind={data.agent.avatar}/>}
- {data&&!data.webReady&&<p className="agent-snapshot-note">Browser calling needs the Vapi public key configured on the server. Agent identity and inventory are already saved.</p>}
- {error&&<p className="form-error" role="alert">{error}</p>}{notice&&<p className="agent-note" role="status">{notice}</p>}
- <div className="agent-settings-actions"><button className="primary-btn" disabled={busy||!data?.configured} onClick={()=>void sync()}><RefreshCw size={16}/>{busy?'Preparing…':'Refresh store agent'}</button><button className="secondary-btn" disabled={calls.busy} onClick={()=>void test()}><AudioLines size={16}/>Test web call</button><button className="text-btn" onClick={()=>setPreview(!preview)}>{preview?'Hide':'View'} system prompt</button></div>
- <div className="web-visitors"><span className="mini-label">CUSTOMERS AVAILABLE FOR IN-APP CALLS</span>{visitors.length?visitors.map(visitor=><div className="web-visitor-row" key={visitor.id}><span>Visitor · {visitor.id.slice(-6).toUpperCase()}</span><button onClick={()=>void ring(visitor.id)}><PhoneIncoming size={13}/>Ring in app</button></div>):<p className="agent-note">No opted-in customers are currently online. Customers can choose “Ring me in app” on your listing to enable incoming calls while Cartlyst is open.</p>}</div>
- {preview&&<pre className="agent-prompt">{data?.prompt}</pre>}</section>;
+
+ useEffect(()=>{
+  let active=true;
+  fetch('/api/store-agent?store='+storeId,{cache:'no-store'}).then(async response=>{
+   const info=await response.json() as AgentState&{error?:string};
+   if(!response.ok)throw Error(info.error);
+   if(active){setData(info);setProfile(agentProfile(info.agent.display_name,info.agent.avatar));}
+  }).catch(error=>{if(active)setError(error.message);});
+  return()=>{active=false;if(greetingTimer.current)clearTimeout(greetingTimer.current);if(dismissTimer.current)clearTimeout(dismissTimer.current);};
+ },[storeId]);
+
+ useEffect(()=>{
+  if(!visible||!data?.webReady||!data.configured)return;
+  let active=true;
+  async function check(){
+   try{
+    const response=await fetch('/api/web-call-invitations?store='+storeId,{cache:'no-store'});
+    if(!response.ok)return;
+    const online=await response.json() as {visitors?:Visitor[]};
+    if(active)setVisitors(online.visitors||[]);
+   }catch{if(active)setVisitors([]);}
+  }
+  void check();
+  const timer=setInterval(check,10000);
+  return()=>{active=false;clearInterval(timer);};
+ },[storeId,visible,data?.webReady,data?.configured]);
+
+ function saved(next:AgentProfile){
+  setProfile(next);setEditing(false);setArriving(true);setGreeting(false);
+  if(greetingTimer.current)clearTimeout(greetingTimer.current);
+  if(dismissTimer.current)clearTimeout(dismissTimer.current);
+  greetingTimer.current=setTimeout(()=>{setArriving(false);setGreeting(true);},1250);
+  dismissTimer.current=setTimeout(()=>setGreeting(false),9500);
+ }
+ async function ring(presenceId:string){
+  setError('');setNotice('');
+  try{
+   const response=await fetch('/api/web-call-invitations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'ring-customer',storeId,presenceId})});
+   if(!response.ok){const result=await response.json() as {error?:string};throw Error(result.error);}
+   setNotice('Call invitation sent.');
+  }catch(error){setError((error as Error).message);}
+ }
+
+ return <>
+  {visible&&<section className="agent-settings-v2">
+   <div className="agent-settings-heading-v2"><div><h2>Store agent</h2><p>Answers questions using this store’s latest inventory.</p></div>
+    {profile?.displayName&&!editing&&<button type="button" className="secondary-btn" onClick={()=>setEditing(true)}><Pencil size={15}/>Edit agent</button>}
+   </div>
+   {profile&&(!profile.displayName||editing)?<AgentProfileForm storeId={storeId} profile={profile} onSaved={saved} onCancel={profile.displayName?()=>setEditing(false):undefined}/>:profile&&<div className="agent-ready">
+    <AgentAvatar kind={profile.avatar}/><div><strong>{profile.displayName}</strong><small>{storeName}</small></div>
+    {data?.configured&&data.webReady&&<button type="button" className="secondary-btn" disabled={calls.busy} onClick={()=>calls.openCall({id:storeId,name:storeName,...profile})}><AudioLines size={16}/>Test call</button>}
+   </div>}
+   {visitors.length>0&&profile?.displayName&&<div className="web-visitors"><h3>Customers available to call</h3>{visitors.map(visitor=><div className="web-visitor-row" key={visitor.id}><span>Visitor {visitor.id.slice(-6).toUpperCase()}</span><button onClick={()=>void ring(visitor.id)}><PhoneIncoming size={13}/>Ring in app</button></div>)}</div>}
+   {error&&<p role="alert">{error}</p>}{notice&&<p role="status">{notice}</p>}
+  </section>}
+  {profile?.displayName&&<div className={`agent-dock ${arriving?'agent-dock-arriving':''}`}>
+   {greeting&&<div className="agent-dock-message" role="status">
+    <button type="button" aria-label="Dismiss greeting" onClick={()=>setGreeting(false)}><X size={15}/></button>
+    <strong>Hi, I’m {profile.displayName}!</strong>
+    <p>I’ll keep up with {storeName}’s inventory and take customer calls while you run the store.</p>
+   </div>}
+   <button type="button" aria-label={profile.displayName+' store agent'} aria-expanded={greeting} onClick={()=>setGreeting(!greeting)}><AgentAvatar kind={profile.avatar}/></button>
+  </div>}
+ </>;
 }

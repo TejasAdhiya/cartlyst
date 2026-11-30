@@ -24,6 +24,12 @@ try{
  // Earlier previews applied the original schema directly through Wrangler.
  if(exists('stores')&&exists('products')&&exists('imports')&&migrations[0])db.prepare('INSERT OR IGNORE INTO _cartlyst_local_migrations VALUES (?,?)').run(migrations[0],new Date().toISOString());
  for(const file of migrations){if(db.prepare('SELECT name FROM _cartlyst_local_migrations WHERE name=?').get(file))continue;db.exec('BEGIN');try{db.exec(fs.readFileSync(path.join(root,'drizzle',file),'utf8'));db.prepare('INSERT INTO _cartlyst_local_migrations VALUES (?,?)').run(file,new Date().toISOString());db.exec('COMMIT');console.log('Applied local migration: '+file);}catch(e){db.exec('ROLLBACK');throw e;}}
+ if(process.env.CARTLYST_SEED_DEMO==='1'){
+  const now=new Date().toISOString();
+  db.prepare(`INSERT INTO stores(id,name,retailer,city,address,phone,owner_hash,owner_identity,created_at,updated_at)
+   VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING`).run(
+    '04449409-c072-450e-afc4-d9e6b28c2d9b','Reliance Digital Andheri','Reliance Digital','Andheri','Railway station','','','cartlyst:demo',now,now);
+ }
  console.log('Persistent local database ready: .wrangler/state');
 }finally{db.close();}
 

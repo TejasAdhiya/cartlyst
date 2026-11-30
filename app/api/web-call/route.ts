@@ -1,10 +1,10 @@
-import {database,cookie,secureCookie,hash} from '@/lib/server';
+import {database,cookie,secureCookie,hash,requestOrigin} from '@/lib/server';
 import {ensureWebAgent,storeVoiceContext,voiceKeys,syncWebAgent} from '@/lib/web-store-agent';
 import {agentProfile} from '@/lib/agent-profile';
 import {webCallOverrides} from '@/lib/browser-call';
 export async function GET(req:Request){try{const id=new URL(req.url).searchParams.get('store')||'';const {store}=await storeVoiceContext(id);const agent=await ensureWebAgent(id);return Response.json({store:{id:store.id,name:store.name,...agentProfile(agent.display_name,agent.avatar)},agentId:agent.id,status:agent.status,configured:!!voiceKeys().publicKey&&!!voiceKeys().privateKey},{headers:{'Cache-Control':'no-store'}});}catch{return Response.json({error:'Store not found.'},{status:404});}}
 export async function POST(req:Request){const session=cookie(req,'cl_web_voice')||crypto.randomUUID();const headers={'Cache-Control':'no-store','Set-Cookie':secureCookie(req,'cl_web_voice',session,7776000)};try{
- if(req.headers.get('origin')!==new URL(req.url).origin)return Response.json({error:'Start calls inside Cartlyst.'},{status:403,headers});
+ if(req.headers.get('origin')!==requestOrigin(req))return Response.json({error:'Start calls inside Cartlyst.'},{status:403,headers});
  const raw=await req.text();if(raw.length>1024)return Response.json({error:'Invalid call request.'},{status:400,headers});const body=JSON.parse(raw) as {storeId:string;consent:boolean;invitationId?:string};
  if(body.consent!==true)return Response.json({error:'Allow a browser voice session to start the call.'},{status:400,headers});
  const keys=voiceKeys();if(!keys.publicKey||!keys.privateKey)return Response.json({error:'Browser calling needs the Vapi public key on this server. Your store agent can be prepared while it is configured.'},{status:503,headers});

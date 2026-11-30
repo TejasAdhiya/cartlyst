@@ -85,6 +85,13 @@
       "when": 1796048247721,
       "tag": "0011_agent_profiles",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1796050014618,
+      "tag": "0012_stock_update_history",
+      "breakpoints": true
     }
   ]
 }

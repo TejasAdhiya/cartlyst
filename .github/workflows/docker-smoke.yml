@@ -1,0 +1,33 @@
+name: Docker smoke test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Start without credentials
+        run: docker compose up --build --detach
+      - name: Verify app and catalogue
+        run: |
+          for attempt in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:5173/healthz > /dev/null; then break; fi
+            sleep 2
+          done
+          for route in / /workspace /customer /images/cartlyst-mark.webp /api/public-stores; do
+            curl --fail --silent "http://127.0.0.1:5173$route" > /dev/null || exit 1
+          done
+      - name: Show container logs
+        if: failure()
+        run: docker compose logs
+      - name: Stop Compose
+        if: always()
+        run: docker compose down

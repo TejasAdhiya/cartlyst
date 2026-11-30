@@ -22,7 +22,7 @@ export async function GET(request: Request) {
       localPrototype: local,
       stores: rows.results.map(({ owner_hash, owner_identity, ...store }) => ({
         ...store,
-        can_manage: local || isAdmin || owner_hash === ownerHash || !!identity && owner_identity === identity,
+        can_manage: local || isAdmin && owner_identity === 'cartlyst:demo' || !!ownerHash && owner_hash === ownerHash || !!identity && owner_identity === identity,
       })),
     }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (error) {

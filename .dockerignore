@@ -15,3 +15,9 @@ work
 *.log
 *.tsbuildinfo
 wrangler.deploy.json
+
+reports
+
+.github
+
+docs

@@ -1,4 +1,4 @@
-import {database,cookie,hash,canManage} from '@/lib/server';
+import {database,cookie,hash,canManage,requestOrigin} from '@/lib/server';
 import {providerCall,publicConversation,syncConversation,validatedProviderCall,type ConversationRow} from '@/lib/conversations';
 import {conversationInsights,mentionedProducts} from '@/lib/conversation-insights';
 const headers={'Cache-Control':'no-store'};
@@ -18,7 +18,7 @@ export async function GET(req:Request){try{
  return Response.json({calls:calls.map(c=>({...c,mentioned_products:mentionedProducts(c.messages,c.product_snapshot).map(p=>p.name),product_snapshot:[]})),hasMore,...(retailer?{insights:conversationInsights(calls,days)}:{})},{headers});
  }catch{return Response.json({error:'Conversation history is temporarily unavailable.'},{status:503,headers});}}
 export async function POST(req:Request){try{
- if(req.headers.get('origin')!==new URL(req.url).origin)return Response.json({error:'Request must come from Cartlyst.'},{status:403,headers});
+ if(req.headers.get('origin')!==requestOrigin(req))return Response.json({error:'Request must come from Cartlyst.'},{status:403,headers});
  const raw=await req.text();if(raw.length>1024)return Response.json({error:'Invalid request.'},{status:400,headers});const body=JSON.parse(raw) as {id:string;callId?:string;action:string};
  const session=cookie(req,'cl_web_voice');if(!session)return Response.json({error:'Call session required.'},{status:403,headers});
  const row=await database().prepare('SELECT * FROM web_conversations WHERE id=? AND session_hash=?').bind(body.id,await hash(session)).first<ConversationRow>();if(!row)return Response.json({error:'Conversation not found.'},{status:404,headers});

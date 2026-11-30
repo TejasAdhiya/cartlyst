@@ -13,7 +13,7 @@ globalThis.__conversationDB={prepare:sql=>new Statement(sql)};
 const compiled=await build({entryPoints:['app/api/conversations/route.ts'],bundle:true,platform:'node',format:'esm',write:false,plugins:[{name:'isolated-conversations',setup(b){
  b.onResolve({filter:/^(?:@\/lib\/server|\.\/server)$/},()=>({path:'server',namespace:'fixture'}));
  b.onResolve({filter:/^\.\/web-store-agent$/},()=>({path:'voice',namespace:'fixture'}));
- b.onLoad({filter:/.*/,namespace:'fixture'},({path})=>({contents:path==='voice'?"export const voiceKeys=()=>({privateKey:'test-secret'});":`export const database=()=>globalThis.__conversationDB;export const cookie=(req,key)=>req.headers.get('cookie')?.match(new RegExp(key+'=([^;]+)'))?.[1]||'';export const hash=async x=>'hash-'+x;export const canManage=async(req,id)=>req.headers.get('x-owner')===id;`}));
+ b.onLoad({filter:/.*/,namespace:'fixture'},({path})=>({contents:path==='voice'?"export const voiceKeys=()=>({privateKey:'test-secret'});":`export const database=()=>globalThis.__conversationDB;export const requestOrigin=req=>new URL(req.url).origin;export const cookie=(req,key)=>req.headers.get('cookie')?.match(new RegExp(key+'=([^;]+)'))?.[1]||'';export const hash=async x=>'hash-'+x;export const canManage=async(req,id)=>req.headers.get('x-owner')===id;`}));
 }}]});
 const route=await import('data:text/javascript;base64,'+Buffer.from(compiled.outputFiles[0].text).toString('base64'));
 const original=globalThis.fetch;let remoteCount=0;
