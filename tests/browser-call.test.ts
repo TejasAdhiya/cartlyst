@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {vapiConstructor} from '../lib/vapi-client.ts';
+import {webCallOverrides,voiceErrorMessage} from '../lib/browser-call.ts';
+import {assistantConfig,commonStorePrompt} from '../lib/store-agent.ts';
+const store={id:'a',name:'Alpha',retailer:'Retailer',address:'Store address',city:'City',phone:'legacy phone must not leak'};
+const products=[{name:'Phone',sku:'PHONE-BLK',category:'Phones',price:100,quantity:0,offer:'Conditional test offer',agent_knowledge:JSON.stringify({'Warranty information':'Unspecified'})}];
+const config=webCallOverrides(store,products,'2026-10-27T12:00:00Z');
+assert.equal(config.artifactPlan.recordingEnabled,false);assert.equal(config.maxDurationSeconds,480);assert.equal(config.model.tools[0].type,'endCall');
+assert.ok(!JSON.stringify(config).includes('legacy phone must not leak'));assert.ok(!JSON.stringify(config).includes('phoneNumberId'));
+const snapshot=JSON.parse(config.model.messages[0].content.slice(commonStorePrompt.length));assert.equal(snapshot.store.name,'Alpha');assert.equal(snapshot.products[0].listedQuantity,0);
+const changed=webCallOverrides(store,[{...products[0],quantity:5,price:75}],'2026-10-27T12:01:00Z');const latest=JSON.parse(changed.model.messages[0].content.slice(commonStorePrompt.length));assert.equal(latest.products[0].listedQuantity,5);assert.equal(latest.products[0].listedPrice,75);
+assert.match(webCallOverrides(store,products,'now',true).firstMessage,/accepted an in-app call/);
+assert.ok(assistantConfig(store,[],'now').model.messages[0].content.includes('No inventory uploaded'));
+assert.match(voiceErrorMessage({name:'NotAllowedError'}),/denied/);assert.match(voiceErrorMessage({name:'NotFoundError'}),/microphone/);assert.match(voiceErrorMessage({type:'audio-start-failed'}),/playback/);
+console.log('Browser call configuration retains store scope, fresh stock, unknown policies, no telephone IDs, no recording, and permission errors.');
+class TestVoice {}
+assert.equal(vapiConstructor(TestVoice),TestVoice);
+assert.equal(vapiConstructor({default:TestVoice}),TestVoice);
+assert.equal(vapiConstructor({default:{default:TestVoice}}),TestVoice);
+assert.throws(()=>vapiConstructor({default:{}}),/voice SDK/);
+const require=createRequire(import.meta.url);
+const installedSDK=vapiConstructor(require('@vapi-ai/web'));
+const voice=new installedSDK('offline-test-key');
+assert.equal(typeof voice.start,'function');
+assert.equal(typeof voice.stop,'function');
+assert.equal(vapiConstructor(await import('@vapi-ai/web')),installedSDK);
+console.log('Installed Vapi SDK constructs without starting a call; CommonJS and nested ESM exports resolve correctly.');

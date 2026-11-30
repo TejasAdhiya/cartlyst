@@ -1,2 +1,2 @@
-import Landing from './landing';
-export default function Home(){return <Landing />;}
+import EntryHome from './entry-home';
+export default function Home(){return <EntryHome />;}

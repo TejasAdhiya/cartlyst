@@ -1,0 +1,12 @@
+services:
+  cartlyst:
+    build: .
+    ports:
+      - "${CARTLYST_BIND_ADDRESS:-127.0.0.1}:${CARTLYST_PORT:-5173}:5173"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - cartlyst-data:/app/.wrangler
+volumes:
+  cartlyst-data:

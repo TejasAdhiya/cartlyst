@@ -1,7 +1,8 @@
 import {bucket} from './server';
 import {imageDetails,acceptableImage} from './image-quality';
 import type {ProductImage} from './product-identification';
-export const imageHosts=['images.icecat.biz','objects.icecat.biz','store.storeimages.cdn-apple.com','www.apple.com','cdsassets.apple.com','images.samsung.com','sony.scene7.com','lh3.googleusercontent.com','resource.logitech.com','image01.oneplus.net','www.oneplus.com','www.jbl.com','in.jbl.com'];
+import {officialImageHosts} from './official-image-discovery';
+export const imageHosts=['images.icecat.biz','objects.icecat.biz',...officialImageHosts];
 export function trustedImageAddress(value:string){try{const u=new URL(value);return u.protocol==='https:'&&!u.port&&!u.username&&!u.password&&imageHosts.includes(u.hostname);}catch{return false;}}
 export type SourceImage={url:string;label:string;description?:string};
 export async function storeTrustedImages(candidates:SourceImage[],origin:'manufacturer'|'icecat',sourceUrl:string,model:string,color=''){

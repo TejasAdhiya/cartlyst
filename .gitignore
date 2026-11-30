@@ -45,3 +45,7 @@ next-env.d.ts
 /outputs/
 /work/
 !/.env.example
+.dev.vars*
+/wrangler.deploy.json
+/reports/
+*.tsbuildinfo

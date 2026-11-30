@@ -2,7 +2,10 @@ import { env } from 'cloudflare:workers';
 export function database(){if(!env.DB)throw new Error('Inventory storage is unavailable. Please try again.');return env.DB;}
 export function bucket(){if(!env.BUCKET)throw new Error('File storage is unavailable. Please try again.');return env.BUCKET;}
 export function localPrototype(){return env.CARTLYST_LOCAL_PROTOTYPE==='1';}
-export function ownerIdentity(req:Request){return req.headers.get('oai-authenticated-user-id')||null;}
+export function ownerIdentity(req:Request){
+ const settings=env as unknown as Record<string,string|undefined>;
+ return localPrototype()||settings.TRUST_SITES_IDENTITY==='1'?req.headers.get('oai-authenticated-user-id')||null:null;
+}
 export async function hash(value:string){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))).map(x=>x.toString(16).padStart(2,'0')).join('');}
 export function cookie(req:Request,name:string){return req.headers.get('cookie')?.split(';').map(x=>x.trim()).find(x=>x.startsWith(name+'='))?.slice(name.length+1)??'';}
 export function sameOrigin(req:Request){const origin=req.headers.get('origin');if(origin&&origin!==new URL(req.url).origin)throw new Error('Request origin is not allowed.');}

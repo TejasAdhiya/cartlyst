@@ -11,7 +11,7 @@ export async function lookupIcecatImages(name:string,brand:string,identifiers:Ph
  const result=(images:ProductImage[],message:string)=>({images,identity,state:images.length?'suggested':'needs_photos',message});
  if(!api||!content)return result([],'Open Icecat is not configured on this server.');
  if(!ids.icecat_id&&!ids.gtin&&!(ids.mpn&&brand))return result([],'Add a barcode, or brand + manufacturer part number, or an Icecat ID for an exact match. Your existing gallery is unchanged.');
- const cacheKey='icecat-quality-v3:'+JSON.stringify([name,brand,ids]);
+ const cacheKey='icecat-quality-v4:'+JSON.stringify([name,brand,ids]);
  const cached=await database().prepare('SELECT images,updated_at FROM image_cache WHERE query=?').bind(cacheKey).first<{images:string;updated_at:string}>();
  if(!refresh&&cached&&Date.now()-Date.parse(cached.updated_at)<7*86400000)return result(JSON.parse(cached.images),'Open Icecat catalog photos loaded. Review the colour and views.');
  const url=new URL('https://live.icecat.biz/api');url.searchParams.set('lang','EN');url.searchParams.set('content','generalinfo,image,gallery');
@@ -25,7 +25,7 @@ export async function lookupIcecatImages(name:string,brand:string,identifiers:Ph
  if(brand&&String(info.Brand).toLowerCase()!==brand.toLowerCase()||!catalogTitleMatches(info.Title,name))return result([],'Icecat returned a different brand or phone variant. Photos were rejected; check the identifier.');
  const gallery=(data.Gallery||[]).filter(i=>/^(ProductImage|ProductDetailImage|Packshot)/i.test(i.Type||'')&&(!/\bTV\b/.test(info.Title)||Number(i.PicWidth)/Number(i.PicHeight)>=0.5)).sort((a,b)=>Number(b.IsMain==='Y')-Number(a.IsMain==='Y')+(Number(a.IsMain==='Y')===Number(b.IsMain==='Y')?(a.No||0)-(b.No||0):0));
  const candidates=gallery.map(i=>i.Pic).filter((v):v is string=>!!v);
- const images=await storeTrustedImages([...new Set(candidates)].slice(0,6).map((url,index)=>({url,label:'Catalog view '+(index+1)})),'icecat','https://icecat.biz/en/p/'+info.IcecatId+'.html',info.ProductName||info.Title,requestedColor(info.Title));
+ const images=(await storeTrustedImages([...new Set(candidates)].slice(0,6).map((url,index)=>({url,label:'Catalog view '+(index+1)})),'icecat','https://icecat.biz/en/p/'+info.IcecatId+'.html',info.ProductName||info.Title,requestedColor(info.Title))).map(i=>({...i,matchType:'identifier' as const,requestedColor:color||undefined}));
  if(images.length)await database().prepare('INSERT INTO image_cache (query,images,state,updated_at) VALUES (?,?,?,?) ON CONFLICT(query) DO UPDATE SET images=excluded.images,state=excluded.state,updated_at=excluded.updated_at').bind(cacheKey,JSON.stringify(images),'suggested',new Date().toISOString()).run();
  return result(images,images.length?'Matched '+info.Title.slice(0,180)+'. Review the colour and views.':'The catalog record has no downloadable gallery. Your existing photos are unchanged.');
 }

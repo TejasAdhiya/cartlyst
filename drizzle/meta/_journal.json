@@ -29,6 +29,62 @@
       "when": 1792003601801,
       "tag": "0003_skinny_virginia_dare",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1792491047410,
+      "tag": "0004_store_locations",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1792833395624,
+      "tag": "0005_store_agents",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1792837458656,
+      "tag": "0006_store_callbacks",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1792995582941,
+      "tag": "0007_store_agent_number",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1793079612239,
+      "tag": "0008_browser_voice",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1793083624212,
+      "tag": "0009_conversations",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1796046545280,
+      "tag": "0010_remove_maps",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1796048247721,
+      "tag": "0011_agent_profiles",
+      "breakpoints": true
     }
   ]
 }

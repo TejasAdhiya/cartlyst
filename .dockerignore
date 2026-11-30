@@ -1,0 +1,17 @@
+.git
+node_modules
+.env
+.env.*
+!.env.example
+.dev.vars*
+.next
+.vinext
+dist
+.wrangler
+.sites-runtime
+.opencode
+outputs
+work
+*.log
+*.tsbuildinfo
+wrangler.deploy.json
