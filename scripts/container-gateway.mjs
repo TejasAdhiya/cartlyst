@@ -3,7 +3,7 @@ import {createServer,request} from 'node:http';
 
 const digest = value => createHash('sha256').update(value).digest();
 
-export function startGateway({port,workerPort,password}){
+export function startGateway({port,workerPort,password,noIndex=false}){
  const expected=password ? digest('cartlyst:'+password) : null;
  return createServer((req,res)=>{
   if(req.method==='GET'&&req.url==='/healthz'){
@@ -29,6 +29,7 @@ export function startGateway({port,workerPort,password}){
   delete headers['oai-authenticated-user-id'];
   const upstream=request({hostname:'127.0.0.1',port:workerPort,path:req.url,method:req.method,headers}, response=>{
    if(expected)response.headers['cache-control']='private, no-store';
+   if(noIndex)response.headers['x-robots-tag']='noindex';
    res.writeHead(response.statusCode||502,response.headers);
    response.pipe(res);
   });

@@ -7,7 +7,7 @@ import { startGateway } from "./container-gateway.mjs";
 
 const railway = Boolean(process.env.RAILWAY_ENVIRONMENT_ID);
 const password = process.env.CARTLYST_ACCESS_PASSWORD;
-if ((railway || password) && (!password || password.length < 16)) {
+if (password && password.length < 16) {
   throw new Error("Set CARTLYST_ACCESS_PASSWORD to at least 16 characters for private hosting.");
 }
 const port = Number(process.env.PORT || 5173);
@@ -46,7 +46,7 @@ if (vars.length) {
 }
 
 const child = spawn(process.execPath, args, { stdio: "inherit", env: process.env });
-const gateway = startGateway({port,workerPort,password});
+const gateway = startGateway({port,workerPort,password,noIndex:railway});
 gateway.on("error", () => { child.kill(); process.exitCode = 1; });
 for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => child.kill(signal));
 child.on("error", (error) => {

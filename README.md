@@ -139,12 +139,12 @@ Set these in the Railway service's **Variables** panel. Set `PORT=5173` for the 
 
 | Variable | Value |
 | --- | --- |
-| `CARTLYST_ACCESS_PASSWORD` | Unique password with at least 16 characters. Invitees enter username `cartlyst` and this password in their browser. |
+| `CARTLYST_ACCESS_PASSWORD` | Leave blank for direct link access. For private access, set a unique password with at least 16 characters. Invitees sign in as `cartlyst`. |
 | `CARTLYST_SEED_DEMO` | `1` to provision Reliance Digital Andheri with an empty inventory on a fresh volume. |
 | `ADMIN_PASSWORD` | A separate strong password for the store operator. |
 | `ADMIN_SESSION_SECRET` | A separate, long random value. |
 | `VAPI_PRIVATE_API_KEY`, `VAPI_PUBLIC_KEY` | Optional for initial deployment. Set both to enable voice calls with the current Vapi account. |
 
-Under **Networking**, generate the public HTTPS domain on port `5173`, then allow that HTTPS origin in the Vapi public key settings. The domain is reachable over the internet and protected by the demo password. The Vapi private key stays on the server. You may set `CARTLYST_PUBLIC_ORIGIN` to an exact HTTPS origin if you use a custom domain.
+Under **Networking**, generate the public HTTPS domain on port `5173`, then allow that HTTPS origin in the Vapi public key settings. For a link-only submission, leave the demo password blank. Railway deployments send a `noindex` header. Anyone who obtains the link can open the demo. The Vapi private key stays on the server. You may set `CARTLYST_PUBLIC_ORIGIN` to an exact HTTPS origin if you use a custom domain.
 
 To edit the pre-created demo store, open the retailer workspace, select **Admin** and enter the separate admin password. Switch back to **Retailer**, select **Edit store** for Reliance Digital Andheri, and upload the workbook. Other invited users can browse inventory, call the agent if Vapi is configured, and manage stores they create on their own browser. They cannot edit the pre-created demo store. This setup uses a single persistent Railway service. A Vercel deployment is optional for a separate landing page.
